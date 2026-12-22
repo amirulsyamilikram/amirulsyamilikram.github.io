@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import ProjectDiagram from '../../components/ProjectDiagram.astro';
 import { profile } from '../../data/profile';
 import { projects, type ProjectCaseStudy } from '../../data/projects';
 import { withBase } from '../../utils/paths';
@@ -26,36 +25,57 @@ const { project, prevProject, nextProject } = Astro.props;
 ---
 
 <BaseLayout
-  title={`${project.shortTitle} | ${profile.brandName}`}
+  title={`${project.shortTitle} | ${profile.shortName}`}
   description={project.summary}
+  ogImage={project.heroPhoto.src.endsWith('.svg') ? undefined : project.heroPhoto.src}
 >
-  <!-- Case study header -->
+  <!-- Header -->
   <section class="border-b border-line bg-surface">
     <div class="container-dossier py-10 sm:py-14">
-      <nav aria-label="Breadcrumb" class="mb-6">
+      <nav aria-label="Breadcrumb" class="mb-5">
         <a
-          href={withBase('/#work')}
-          class="inline-flex min-h-[44px] items-center text-sm font-medium text-accent hover:text-accent-hover hover:underline transition-colors duration-150"
+          href={withBase('/#projects')}
+          class="inline-flex min-h-[40px] items-center text-sm font-medium text-accent hover:text-accent-hover hover:underline transition-colors duration-150"
         >
-          Back to projects
+          Back to all projects
         </a>
       </nav>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
         <div class="lg:col-span-8 min-w-0">
-          <h1 class="text-[clamp(2rem,4vw,3.1rem)] font-bold tracking-[-0.025em] leading-[1.1] text-ink">
+          <p class="text-sm font-medium text-accent">
+            {project.badge ?? project.categoryLabel} &middot; {project.organization}
+          </p>
+          <h1 class="mt-2 text-[clamp(1.9rem,3.8vw,2.75rem)] font-bold tracking-[-0.025em] leading-[1.12] text-ink">
             {project.title}
           </h1>
-          <p class="mt-3 text-sm font-medium text-accent">
-            {project.categoryLabel} | {project.organization}
-          </p>
-          <p class="mt-4 text-base sm:text-lg leading-relaxed text-ink-muted max-w-[64ch]">
+          <p class="mt-4 text-base sm:text-lg leading-relaxed text-ink-muted max-w-[62ch]">
             {project.summary}
           </p>
+
+          {project.blueprint && (
+            <div class="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={withBase(project.blueprint.pdfPath)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+              >
+                Open PDF blueprint ({project.blueprint.pages})
+              </a>
+              <a
+                href={withBase(project.blueprint.pdfPath)}
+                download
+                class="btn-secondary"
+              >
+                Download PDF
+              </a>
+            </div>
+          )}
         </div>
 
         <div class="lg:col-span-4 min-w-0">
-          <dl class="border border-line bg-paper divide-y divide-line">
+          <dl class="rounded-xl border border-line bg-paper divide-y divide-line">
             <div class="px-4 py-3 flex justify-between gap-4 text-sm">
               <dt class="text-ink-muted">Period</dt>
               <dd class="font-mono text-xs text-ink font-medium tabular-nums text-right">{project.period}</dd>
@@ -74,16 +94,31 @@ const { project, prevProject, nextProject } = Astro.props;
     </div>
   </section>
 
-  <!-- Technical diagram & specification strip -->
+  <!-- Hero visual & key specs -->
   <section class="border-b border-line bg-paper">
-    <div class="container-dossier py-12 md:py-16 space-y-8">
-      <ProjectDiagram type={project.diagramType} caption={project.diagramCaption} />
+    <div class="container-dossier py-10 md:py-14 space-y-6">
+      <figure class="photo-frame">
+        <img
+          src={withBase(project.heroPhoto.src)}
+          alt={project.heroPhoto.alt}
+          class:list={[
+            'w-full',
+            project.heroPhoto.aspect === 'auto'
+              ? 'h-auto object-contain bg-white p-3 sm:p-5'
+              : 'max-h-[540px] object-cover',
+          ]}
+          style={project.heroPhoto.position ? `object-position: ${project.heroPhoto.position};` : undefined}
+          loading="eager"
+          decoding="async"
+        />
+        <figcaption class="photo-caption">{project.heroPhoto.caption}</figcaption>
+      </figure>
 
-      <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-line bg-surface divide-y sm:divide-y-0 sm:divide-x divide-line">
+      <dl class="grid grid-cols-2 lg:grid-cols-4 rounded-xl border border-line bg-surface divide-y sm:divide-y-0 sm:divide-x divide-line overflow-hidden">
         {project.specs.map((spec) => (
-          <div class="p-5 sm:[&:nth-child(n+3)]:border-t sm:[&:nth-child(n+3)]:border-line lg:[&:nth-child(n+3)]:border-t-0">
+          <div class="p-4 sm:p-5">
             <dt class="text-xs text-ink-muted">{spec.label}</dt>
-            <dd class:list={['mt-1.5 text-sm font-semibold text-ink', spec.mono && 'font-mono tabular-nums']}>
+            <dd class:list={['mt-1 text-sm font-semibold text-ink', spec.mono && 'font-mono tabular-nums']}>
               {spec.value}
             </dd>
           </div>
@@ -92,15 +127,15 @@ const { project, prevProject, nextProject } = Astro.props;
     </div>
   </section>
 
-  <!-- Structured technical brief body -->
+  <!-- Case study body -->
   <section class="border-b border-line bg-surface">
-    <div class="container-dossier py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-12">
-      <div class="lg:col-span-8 space-y-12 min-w-0">
+    <div class="container-dossier py-12 md:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <div class="lg:col-span-8 space-y-10 min-w-0">
         <div>
-          <h2 class="text-2xl font-bold tracking-[-0.02em] text-ink pb-3 border-b border-line">
-            Context and objective
+          <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink pb-2.5 border-b border-line">
+            Project overview &amp; objective
           </h2>
-          <div class="mt-5 space-y-4 text-base leading-relaxed text-ink-muted max-w-[66ch]">
+          <div class="mt-4 space-y-3.5 text-base leading-relaxed text-ink-muted max-w-[64ch]">
             {project.objective.map((paragraph) => (
               <p>{paragraph}</p>
             ))}
@@ -108,10 +143,10 @@ const { project, prevProject, nextProject } = Astro.props;
         </div>
 
         <div>
-          <h2 class="text-2xl font-bold tracking-[-0.02em] text-ink pb-3 border-b border-line">
-            Methodology and execution
+          <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink pb-2.5 border-b border-line">
+            Contribution &amp; execution
           </h2>
-          <ul class="mt-5 space-y-3 text-base leading-relaxed text-ink-muted max-w-[66ch] list-disc pl-5">
+          <ul class="mt-4 space-y-2.5 text-base leading-relaxed text-ink-muted max-w-[64ch] list-disc pl-5">
             {project.methodology.map((step) => (
               <li>{step}</li>
             ))}
@@ -119,31 +154,80 @@ const { project, prevProject, nextProject } = Astro.props;
         </div>
 
         <div>
-          <h2 class="text-2xl font-bold tracking-[-0.02em] text-ink pb-3 border-b border-line">
-            Key outcomes and evidence
+          <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink pb-2.5 border-b border-line">
+            What was achieved
           </h2>
-          <ul class="mt-5 space-y-3 text-base leading-relaxed text-ink-muted max-w-[66ch] list-disc pl-5">
+          <ul class="mt-4 space-y-2.5 text-base leading-relaxed text-ink-muted max-w-[64ch] list-disc pl-5">
             {project.outcomes.map((outcome) => (
               <li>{outcome}</li>
             ))}
           </ul>
         </div>
+
+        {project.table && (
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink pb-2.5 border-b border-line">
+              {project.table.heading}
+            </h2>
+            <div class="mt-4 overflow-x-auto rounded-xl border border-line">
+              <table class="w-full text-left text-xs sm:text-sm border-collapse">
+                <thead class="bg-surface-subtle text-ink">
+                  <tr>
+                    {project.table.columns.map((col) => (
+                      <th class="px-3 py-2.5 font-semibold leading-snug border-b border-line">{col}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-line bg-surface text-ink-muted">
+                  {project.table.rows.map((row) => (
+                    <tr>
+                      {row.map((cell, ci) => (
+                        <td class:list={['px-3 py-2.5 align-top leading-snug', ci === 0 && 'font-medium text-ink']}>
+                          {cell}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {project.table.caption && (
+              <p class="mt-2 text-xs text-ink-muted">{project.table.caption}</p>
+            )}
+          </div>
+        )}
       </div>
 
-      <aside class="lg:col-span-4 space-y-6 min-w-0">
-        <div class="border border-line bg-paper p-6">
-          <h2 class="text-base font-semibold text-ink pb-3 border-b border-line">
+      <aside class="lg:col-span-4 space-y-5 min-w-0">
+        {project.blueprint && (
+          <div class="rounded-xl border border-ink/15 bg-paper p-5">
+            <p class="text-xs font-medium text-accent">{project.blueprint.badge}</p>
+            <h2 class="mt-1.5 text-base font-semibold text-ink">{project.blueprint.title}</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{project.blueprint.summary}</p>
+            <a
+              href={withBase(project.blueprint.pdfPath)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary w-full mt-4 !min-h-[40px] !py-2 text-sm"
+            >
+              Open PDF ({project.blueprint.pages})
+            </a>
+          </div>
+        )}
+
+        <div class="rounded-xl border border-line bg-paper p-5">
+          <h2 class="text-base font-semibold text-ink pb-2.5 border-b border-line">
             Deliverables
           </h2>
-          <ul class="mt-4 space-y-2.5 text-sm leading-snug text-ink-muted list-disc pl-5">
+          <ul class="mt-3 space-y-2 text-sm leading-snug text-ink-muted list-disc pl-5">
             {project.deliverables.map((item) => (
               <li>{item}</li>
             ))}
           </ul>
         </div>
 
-        <div class="border border-accent/25 bg-accent-soft/60 p-5">
-          <h2 class="text-sm font-semibold text-ink">Scope note</h2>
+        <div class="rounded-xl border border-blue-200 bg-accent-soft p-5">
+          <h2 class="text-sm font-semibold text-ink">Verification &amp; scope note</h2>
           <p class="mt-2 text-sm leading-relaxed text-ink-muted">
             {project.scopeNote}
           </p>
@@ -152,30 +236,65 @@ const { project, prevProject, nextProject } = Astro.props;
     </div>
   </section>
 
-  <!-- Previous / Next navigation -->
-  <section class="bg-paper">
+  <!-- Project photo gallery -->
+  {project.gallery.length > 0 && (
+    <section class="border-b border-line bg-paper">
+      <div class="container-dossier py-12 md:py-16">
+        <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink pb-3 border-b border-line">
+          Photos, CAD &amp; test evidence
+        </h2>
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+          {project.gallery.map((photo) => (
+            <figure class="photo-frame">
+              <img
+                src={withBase(photo.src)}
+                alt={photo.alt}
+                class:list={[
+                  'w-full bg-white',
+                  photo.fit === 'contain'
+                    ? 'aspect-[4/3] object-contain p-1'
+                    : photo.aspect === '16/9'
+                    ? 'aspect-[16/9] object-contain'
+                    : photo.aspect === '16/10'
+                    ? 'aspect-[16/10] object-cover'
+                    : photo.aspect === '3/4'
+                    ? 'h-[440px] w-full object-contain bg-surface-subtle'
+                    : 'aspect-[4/3] object-cover',
+                ]}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="photo-caption">{photo.caption}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- Prev / Next -->
+  <section class="bg-surface">
     <div class="container-dossier py-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>
         {prevProject && (
           <a
             href={withBase(`/projects/${prevProject.slug}/`)}
-            class="block border border-line bg-surface p-5 hover:border-ink transition-colors duration-150"
+            class="block rounded-xl border border-line bg-paper p-5 hover:border-line-strong transition-colors duration-150"
           >
-            <span class="block text-xs text-ink-muted">Previous case study</span>
+            <span class="block text-xs text-ink-muted">Previous project</span>
             <span class="mt-1 block font-heading text-base font-semibold text-ink">
               {prevProject.shortTitle}
             </span>
           </a>
         )}
       </div>
-
       <div>
         {nextProject && (
           <a
             href={withBase(`/projects/${nextProject.slug}/`)}
-            class="block border border-line bg-surface p-5 sm:text-right hover:border-ink transition-colors duration-150"
+            class="block rounded-xl border border-line bg-paper p-5 sm:text-right hover:border-line-strong transition-colors duration-150"
           >
-            <span class="block text-xs text-ink-muted">Next case study</span>
+            <span class="block text-xs text-ink-muted">Next project</span>
             <span class="mt-1 block font-heading text-base font-semibold text-ink">
               {nextProject.shortTitle}
             </span>

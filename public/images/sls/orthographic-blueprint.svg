@@ -1,0 +1,393 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 980" width="1400" height="980" font-family="Segoe UI, Arial, sans-serif">
+  <defs>
+    <pattern id="insulHatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="8" stroke="#f59e0b" stroke-width="1.2" stroke-opacity="0.45"/>
+    </pattern>
+    <pattern id="steelHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#94a3b8" stroke-width="1" stroke-opacity="0.55"/>
+    </pattern>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrW" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 10 5 L 0 8.5 z" fill="#fbbf24"/>
+    </marker>
+  </defs>
+
+  <!-- Blueprint Sheet Background -->
+  <rect x="0" y="0" width="1400" height="980" fill="#0b1220"/>
+  <rect x="14" y="14" width="1372" height="952" fill="none" stroke="#334155" stroke-width="2"/>
+  <rect x="20" y="20" width="1360" height="940" fill="none" stroke="#1e293b" stroke-width="1"/>
+
+  <!-- Subtle Sheet Grid -->
+  <g stroke="#162238" stroke-width="1">
+    <line x1="700" y1="20" x2="700" y2="960"/>
+    <line x1="20" y1="538" x2="1380" y2="538"/>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 1: FRONT CROSS-SECTION (X-Z PLANE AT Y = 215 mm) | Scale = 0.62    -->
+  <!-- Origin (Xf=0, Zf=0) -> (135, 480); Top (Zf=640) -> y = 83.2             -->
+  <!-- ======================================================================= -->
+  <g id="view-front">
+    <text x="135" y="46" fill="#e2e8f0" font-size="15" font-weight="700">VIEW 1: FRONT CROSS-SECTION (X-Z PLANE AT Y = 215 mm)</text>
+    <text x="135" y="64" fill="#94a3b8" font-size="11">Scale: 0.62x | Three-Deck Thermal Isolation (500 W x 640 H mm)</text>
+
+    <!-- Thermal Zone Tints (Inside 2020 Frame: Xf=20..480 -> x=147.4..432.6) -->
+    <!-- Upper Cool Deck (Zf=505..620 -> y=95.6..166.9) -->
+    <rect x="147.4" y="95.6" width="285.2" height="71.3" fill="#0ea5e9" fill-opacity="0.08"/>
+    <!-- Middle Hot Chamber (Zf=250..495 -> y=173.1..325.0) -->
+    <rect x="162.9" y="173.1" width="254.2" height="151.9" fill="#ef4444" fill-opacity="0.09"/>
+    <!-- Lower Cool Bay (Zf=20..230 -> y=337.4..467.6) -->
+    <rect x="147.4" y="337.4" width="285.2" height="130.2" fill="#0ea5e9" fill-opacity="0.08"/>
+
+    <!-- Left & Right Ceramic Fiber Walls (Xf=20..45, 455..480; Zf=250..495) -->
+    <rect x="147.4" y="173.1" width="15.5" height="151.9" fill="url(#insulHatch)" stroke="#f59e0b" stroke-width="1"/>
+    <rect x="417.1" y="173.1" width="15.5" height="151.9" fill="url(#insulHatch)" stroke="#f59e0b" stroke-width="1"/>
+
+    <!-- Horizontal Thermal Bulkhead (Zf=230..250 -> y=325.0..337.4) -->
+    <rect x="147.4" y="325.0" width="285.2" height="12.4" fill="url(#insulHatch)" stroke="#f59e0b" stroke-width="1.2"/>
+
+    <!-- Cylinder Zone Insulation Pack (Zf=250..387 -> y=240.1..325.0) -->
+    <rect x="162.9" y="240.1" width="27.9" height="84.9" fill="url(#insulHatch)" stroke="#f59e0b" stroke-width="0.8"/>
+    <rect x="257.8" y="240.1" width="19.8" height="84.9" fill="url(#insulHatch)" stroke="#f59e0b" stroke-width="0.8"/>
+    <rect x="344.6" y="240.1" width="11.2" height="84.9" fill="url(#insulHatch)" stroke="#f59e0b" stroke-width="0.8"/>
+
+    <!-- Top Powder Deck (STL-01: Zf=387..390 -> y=238.2..240.1; Xf=45..455) -->
+    <rect x="162.9" y="238.2" width="27.9" height="2.4" fill="#cbd5e1"/>
+    <rect x="257.8" y="238.2" width="19.8" height="2.4" fill="#cbd5e1"/>
+    <rect x="344.6" y="238.2" width="11.2" height="2.4" fill="#cbd5e1"/>
+    <rect x="377.4" y="238.2" width="39.7" height="2.4" fill="#cbd5e1"/>
+
+    <!-- Feed Cylinder Walls (Xf=90..198, bore 93..195, Zf=250..387) -->
+    <rect x="190.8" y="240.1" width="2.2" height="84.9" fill="#cbd5e1"/>
+    <rect x="255.9" y="240.1" width="2.2" height="84.9" fill="#cbd5e1"/>
+    <!-- Feed Powder Fill + Sandwich Piston (at Zf=305) -->
+    <rect x="193.0" y="238.2" width="62.9" height="46.0" fill="#64748b" fill-opacity="0.35"/>
+    <rect x="193.3" y="284.2" width="62.3" height="6.2" fill="#94a3b8" stroke="#e2e8f0" stroke-width="0.8"/>
+    <line x1="193.3" y1="287.3" x2="255.6" y2="287.3" stroke="#38bdf8" stroke-width="1.6"/>
+
+    <!-- Build Cylinder Walls (Xf=230..338, bore 233..335, Zf=280..387) -->
+    <rect x="277.6" y="240.1" width="2.2" height="66.3" fill="#cbd5e1"/>
+    <rect x="342.7" y="240.1" width="2.2" height="66.3" fill="#cbd5e1"/>
+    <!-- Build Powder Cake + Piston (at Zf=320) -->
+    <rect x="279.8" y="238.2" width="62.9" height="36.0" fill="#64748b" fill-opacity="0.4"/>
+    <rect x="280.1" y="274.2" width="62.3" height="6.2" fill="#94a3b8" stroke="#e2e8f0" stroke-width="0.8"/>
+    <line x1="280.1" y1="277.3" x2="342.4" y2="277.3" stroke="#38bdf8" stroke-width="1.6"/>
+
+    <!-- Overflow Chute (Xf=356..391 -> x=355.7..377.4) -->
+    <rect x="355.7" y="240.1" width="21.7" height="97.3" fill="#0f172a" stroke="#64748b" stroke-width="1" stroke-dasharray="3 2"/>
+    <!-- Lower Overflow Catch Drawer (Zf=165..220) -->
+    <rect x="348.0" y="346.0" width="38.0" height="30.0" fill="#1e293b" stroke="#94a3b8" stroke-width="1"/>
+    <text x="367.0" y="365.0" fill="#94a3b8" font-size="8" text-anchor="middle">Catch</text>
+
+    <!-- Pushrods & SFU1204 Ball Screws in Lower Cool Bay -->
+    <!-- Feed Pushrod at Xf=144 (x=224.3) -->
+    <rect x="220.6" y="290.4" width="7.4" height="120.0" fill="#e2e8f0"/>
+    <!-- Feed Ball Screw + Carriage -->
+    <rect x="216.0" y="408.0" width="16.6" height="10.0" fill="#38bdf8" fill-opacity="0.4" stroke="#38bdf8" stroke-width="1"/>
+    <line x1="224.3" y1="342.0" x2="224.3" y2="467.6" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 2"/>
+    <!-- Feed Side Belted Z Motor -->
+    <rect x="172.0" y="438.0" width="26.0" height="26.0" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="185.0" y1="454.0" x2="224.3" y2="454.0" stroke="#fbbf24" stroke-width="1.5"/>
+
+    <!-- Build Pushrod at Xf=284 (x=311.1) -->
+    <rect x="307.4" y="280.4" width="7.4" height="120.0" fill="#e2e8f0"/>
+    <rect x="302.8" y="398.0" width="16.6" height="10.0" fill="#38bdf8" fill-opacity="0.4" stroke="#38bdf8" stroke-width="1"/>
+    <line x1="311.1" y1="342.0" x2="311.1" y2="467.6" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 2"/>
+    <rect x="260.0" y="438.0" width="26.0" height="26.0" fill="#334155" stroke="#94a3b8" stroke-width="1"/>
+    <line x1="273.0" y1="454.0" x2="311.1" y2="454.0" stroke="#fbbf24" stroke-width="1.5"/>
+
+    <!-- Recoater Roller at Home Park Xf=68 (x=177.2, Zf=402.5 -> y=230.5, R=7.75 px) -->
+    <circle cx="177.2" cy="230.5" r="7.8" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1.2"/>
+    <circle cx="177.2" cy="230.5" r="2.2" fill="#0f172a"/>
+    <!-- Ghost Roller at Right Turnaround Xf=425 (x=398.5) -->
+    <circle cx="398.5" cy="230.5" r="7.8" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+    <line x1="186.0" y1="230.5" x2="389.0" y2="230.5" stroke="#38bdf8" stroke-width="1" stroke-dasharray="4 3" marker-end="url(#arr)"/>
+    <text x="287" y="224" fill="#38bdf8" font-size="9" text-anchor="middle">357 mm Recoater Stroke</text>
+
+    <!-- Optical Barrier Deck & 200x200x4 Borosilicate Glass (Zf=495..505 -> y=166.9..173.1) -->
+    <rect x="147.4" y="166.9" width="118.4" height="6.2" fill="#475569"/>
+    <rect x="356.4" y="166.9" width="76.2" height="6.2" fill="#475569"/>
+    <!-- 200mm Glass (Xf=184..384 -> x=249.1..373.1) -->
+    <rect x="249.1" y="168.1" width="124.0" height="2.8" fill="#38bdf8" fill-opacity="0.7" stroke="#bae6fd" stroke-width="0.8"/>
+
+    <!-- Upper Cool XY Gantry & 5W 450 nm Laser (Zf=520..585 -> y=117.3..157.6) -->
+    <rect x="235.0" y="128.0" width="152.0" height="9.0" fill="#334155" stroke="#64748b" stroke-width="1"/>
+    <rect x="299.0" y="122.0" width="24.2" height="35.6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.3"/>
+    <text x="311.1" y="116.0" fill="#bae6fd" font-size="9" text-anchor="middle" font-weight="600">5W 450nm Laser</text>
+
+    <!-- Laser Cone from Lens (Xf=284, Zf=520 -> 311.1, 157.6) to Build Bed (Xf=234..334, Zf=390 -> 280.1..342.1, 238.2) -->
+    <polygon points="311.1,157.6 280.1,238.2 342.1,238.2" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 2"/>
+
+    <!-- Outer 2020 Frame Outline (500 x 640 mm -> x=135..445, y=83.2..480) -->
+    <rect x="135.0" y="83.2" width="12.4" height="396.8" fill="#475569" stroke="#cbd5e1" stroke-width="0.8"/>
+    <rect x="432.6" y="83.2" width="12.4" height="396.8" fill="#475569" stroke="#cbd5e1" stroke-width="0.8"/>
+    <rect x="147.4" y="83.2" width="285.2" height="12.4" fill="#475569" stroke="#cbd5e1" stroke-width="0.8"/>
+    <rect x="147.4" y="467.6" width="285.2" height="12.4" fill="#475569" stroke="#cbd5e1" stroke-width="0.8"/>
+
+    <!-- Dimension Lines: Width 500 mm -->
+    <g stroke="#38bdf8" stroke-width="1" fill="#38bdf8" font-size="11">
+      <line x1="135.0" y1="480" x2="135.0" y2="508" stroke-opacity="0.5"/>
+      <line x1="445.0" y1="480" x2="445.0" y2="508" stroke-opacity="0.5"/>
+      <line x1="135.0" y1="502" x2="445.0" y2="502" marker-start="url(#arr)" marker-end="url(#arr)"/>
+      <text x="290.0" y="517" text-anchor="middle" font-weight="600">500.0 mm (Frame Width X)</text>
+
+      <!-- Height 640 mm -->
+      <line x1="100" y1="83.2" x2="135" y2="83.2" stroke-opacity="0.5"/>
+      <line x1="100" y1="480.0" x2="135" y2="480.0" stroke-opacity="0.5"/>
+      <line x1="106" y1="83.2" x2="106" y2="480.0" marker-start="url(#arr)" marker-end="url(#arr)"/>
+      <text x="94" y="282" text-anchor="middle" transform="rotate(-90 94 282)" font-weight="600">640.0 mm (Frame Height Z)</text>
+
+      <!-- Right-Side Deck Heights -->
+      <line x1="445" y1="95.6" x2="478" y2="95.6" stroke-opacity="0.5"/>
+      <line x1="445" y1="166.9" x2="478" y2="166.9" stroke-opacity="0.5"/>
+      <line x1="445" y1="238.2" x2="478" y2="238.2" stroke-opacity="0.5"/>
+      <line x1="445" y1="325.0" x2="478" y2="325.0" stroke-opacity="0.5"/>
+      <line x1="445" y1="467.6" x2="478" y2="467.6" stroke-opacity="0.5"/>
+
+      <line x1="472" y1="95.6" x2="472" y2="166.9" marker-start="url(#arr)" marker-end="url(#arr)"/>
+      <text x="480" y="135" font-size="10">115 mm Upper Cool</text>
+
+      <line x1="472" y1="173.1" x2="472" y2="325.0" marker-start="url(#arr)" marker-end="url(#arr)"/>
+      <text x="480" y="252" font-size="10">245 mm Hot Zone</text>
+
+      <line x1="472" y1="337.4" x2="472" y2="467.6" marker-start="url(#arr)" marker-end="url(#arr)"/>
+      <text x="480" y="406" font-size="10">210 mm Lower Cool</text>
+
+      <!-- Working Distance 130 mm -->
+      <line x1="342" y1="157.6" x2="412" y2="157.6" stroke="#fbbf24" stroke-opacity="0.6"/>
+      <line x1="342" y1="238.2" x2="412" y2="238.2" stroke="#fbbf24" stroke-opacity="0.6"/>
+      <line x1="406" y1="157.6" x2="406" y2="238.2" stroke="#fbbf24" marker-start="url(#arrW)" marker-end="url(#arrW)"/>
+      <text x="480" y="200" fill="#fbbf24" font-size="10" font-weight="600">130 mm Focal WD</text>
+    </g>
+
+    <!-- Callout Labels -->
+    <text x="224" y="232" fill="#e2e8f0" font-size="9" text-anchor="middle">Feed</text>
+    <text x="311" y="232" fill="#e2e8f0" font-size="9" text-anchor="middle">Build</text>
+    <text x="311" y="476" fill="#94a3b8" font-size="8" text-anchor="middle">2:1 Belted Z Drives + Octopus/SBC/PSU</text>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 2: SIDE CROSS-SECTION (Y-Z PLANE AT X = 284 mm) | Scale = 0.62     -->
+  <!-- Origin (Yf=0, Zf=0) -> (770, 480); Rear (Yf=420) -> 1030.4              -->
+  <!-- ======================================================================= -->
+  <g id="view-side">
+    <text x="770" y="46" fill="#e2e8f0" font-size="15" font-weight="700">VIEW 2: SIDE CROSS-SECTION (Y-Z PLANE AT X = 284 mm)</text>
+    <text x="770" y="64" fill="#94a3b8" font-size="11">Scale: 0.62x | Cool Corridors (80 mm Front, 70 mm Rear) Isolate Rails &amp; Stepper</text>
+
+    <!-- Upper Cool Deck -->
+    <rect x="782.4" y="95.6" width="235.6" height="71.3" fill="#0ea5e9" fill-opacity="0.08"/>
+    <!-- Front Cool Corridor (Yf=20..100 -> x=782.4..832.0, Zf=250..495) -->
+    <rect x="782.4" y="173.1" width="49.6" height="151.9" fill="#0ea5e9" fill-opacity="0.10"/>
+    <!-- Rear Cool Corridor (Yf=330..400 -> x=974.6..1018.0, Zf=250..495) -->
+    <rect x="974.6" y="173.1" width="43.4" height="151.9" fill="#0ea5e9" fill-opacity="0.10"/>
+    <!-- Hot Chamber Inner Depth (Yf=125..305 -> x=847.5..959.1) -->
+    <rect x="847.5" y="173.1" width="111.6" height="151.9" fill="#ef4444" fill-opacity="0.09"/>
+    <!-- Lower Cool Bay -->
+    <rect x="782.4" y="337.4" width="235.6" height="130.2" fill="#0ea5e9" fill-opacity="0.08"/>
+
+    <!-- Front & Rear 25 mm Ceramic Walls (Yf=100..125, 305..330) -->
+    <rect x="832.0" y="173.1" width="15.5" height="53.6" fill="url(#insulHatch)" stroke="#f59e0b" stroke-width="1"/>
+    <rect x="832.0" y="234.2" width="15.5" height="90.8" fill="url(#insulHatch)" stroke="#f59e0b" stroke-width="1"/>
+    <rect x="959.1" y="173.1" width="15.5" height="53.6" fill="url(#insulHatch)" stroke="#f59e0b" stroke-width="1"/>
+    <rect x="959.1" y="234.2" width="15.5" height="90.8" fill="url(#insulHatch)" stroke="#f59e0b" stroke-width="1"/>
+    <!-- Silicone Lip Axle Seals in 12 mm Wall Slots -->
+    <rect x="833.0" y="226.7" width="13.5" height="7.5" fill="#ec4899" fill-opacity="0.35"/>
+    <rect x="960.1" y="226.7" width="13.5" height="7.5" fill="#ec4899" fill-opacity="0.35"/>
+
+    <!-- Horizontal Bulkhead -->
+    <rect x="782.4" y="325.0" width="235.6" height="12.4" fill="url(#insulHatch)" stroke="#f59e0b" stroke-width="1.2"/>
+
+    <!-- Build Cylinder Bore (Yf=164..266 -> x=871.7..934.9) & Insulation -->
+    <rect x="847.5" y="240.1" width="22.3" height="84.9" fill="url(#insulHatch)" stroke="#f59e0b" stroke-width="0.8"/>
+    <rect x="936.8" y="240.1" width="22.3" height="84.9" fill="url(#insulHatch)" stroke="#f59e0b" stroke-width="0.8"/>
+    <rect x="869.8" y="240.1" width="2.2" height="66.3" fill="#cbd5e1"/>
+    <rect x="934.6" y="240.1" width="2.2" height="66.3" fill="#cbd5e1"/>
+    <rect x="872.0" y="238.2" width="62.6" height="36.0" fill="#64748b" fill-opacity="0.4"/>
+    <rect x="872.3" y="274.2" width="62.0" height="6.2" fill="#94a3b8" stroke="#e2e8f0" stroke-width="0.8"/>
+    <line x1="872.3" y1="277.3" x2="934.3" y2="277.3" stroke="#38bdf8" stroke-width="1.6"/>
+    <!-- Deck Plates Front & Rear -->
+    <rect x="847.5" y="238.2" width="22.3" height="2.4" fill="#cbd5e1"/>
+    <rect x="936.8" y="238.2" width="22.3" height="2.4" fill="#cbd5e1"/>
+
+    <!-- Pushrod & Lower Z Screw -->
+    <rect x="899.6" y="280.4" width="7.4" height="120.0" fill="#e2e8f0"/>
+    <line x1="903.3" y1="342.0" x2="903.3" y2="467.6" stroke="#94a3b8" stroke-width="3" stroke-dasharray="4 2"/>
+
+    <!-- Recoater 25mm OD Roller (Yf=135..295 -> x=853.7..952.9) + 8mm SS Axle (Yf=60..365 -> x=807.2..996.3) -->
+    <line x1="807.2" y1="230.5" x2="996.3" y2="230.5" stroke="#f8fafc" stroke-width="3"/>
+    <rect x="853.7" y="222.7" width="99.2" height="15.5" rx="2" fill="#cbd5e1" stroke="#f8fafc" stroke-width="1"/>
+    <!-- Front Cool Corridor MGN12H & Stepper -->
+    <rect x="790.0" y="246.0" width="32.0" height="10.0" fill="#475569" stroke="#38bdf8" stroke-width="1"/>
+    <rect x="786.0" y="218.0" width="24.0" height="25.0" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <!-- Rear Cool Corridor MGN12H & 608-ZZ Bearing -->
+    <rect x="984.0" y="246.0" width="26.0" height="10.0" fill="#475569" stroke="#38bdf8" stroke-width="1"/>
+    <rect x="990.0" y="224.0" width="12.0" height="13.0" fill="#334155" stroke="#e2e8f0" stroke-width="1"/>
+
+    <!-- 2x 300W Quartz IR Lamps (Front Yf=138 -> 855.6, Rear Yf=292 -> 951.0, Zf=468 -> y=189.8) -->
+    <circle cx="855.6" cy="189.8" r="5.5" fill="#fbbf24" stroke="#f97316" stroke-width="1.5"/>
+    <circle cx="951.0" cy="189.8" r="5.5" fill="#fbbf24" stroke="#f97316" stroke-width="1.5"/>
+    <line x1="859.0" y1="194.0" x2="885.0" y2="220.0" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arrW)"/>
+    <line x1="947.0" y1="194.0" x2="921.0" y2="220.0" stroke="#fbbf24" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#arrW)"/>
+
+    <!-- Optical Barrier & 200mm Glass (Yf=115..315 -> x=841.3..965.3) -->
+    <rect x="782.4" y="166.9" width="77.5" height="6.2" fill="#475569"/>
+    <rect x="946.7" y="166.9" width="71.3" height="6.2" fill="#475569"/>
+    <rect x="841.3" y="168.1" width="124.0" height="2.8" fill="#38bdf8" fill-opacity="0.7" stroke="#bae6fd" stroke-width="0.8"/>
+
+    <!-- Air Knife Arrow below Glass -->
+    <line x1="848" y1="176" x2="956" y2="176" stroke="#22d3ee" stroke-width="1.3" marker-end="url(#arr)"/>
+
+    <!-- Upper Cool Laser & Cone -->
+    <rect x="891.0" y="122.0" width="24.2" height="35.6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.3"/>
+    <polygon points="903.3,157.6 872.3,238.2 934.3,238.2" fill="#38bdf8" fill-opacity="0.16" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 2"/>
+
+    <!-- Outer 2020 Frame (420 x 640 mm -> x=770..1030.4, y=83.2..480) -->
+    <rect x="770.0" y="83.2" width="12.4" height="396.8" fill="#475569" stroke="#cbd5e1" stroke-width="0.8"/>
+    <rect x="1018.0" y="83.2" width="12.4" height="396.8" fill="#475569" stroke="#cbd5e1" stroke-width="0.8"/>
+    <rect x="782.4" y="83.2" width="235.6" height="12.4" fill="#475569" stroke="#cbd5e1" stroke-width="0.8"/>
+    <rect x="782.4" y="467.6" width="235.6" height="12.4" fill="#475569" stroke="#cbd5e1" stroke-width="0.8"/>
+
+    <!-- Side Dimension Lines -->
+    <g stroke="#38bdf8" stroke-width="1" fill="#38bdf8" font-size="11">
+      <line x1="770.0" y1="480" x2="770.0" y2="508" stroke-opacity="0.5"/>
+      <line x1="1030.4" y1="480" x2="1030.4" y2="508" stroke-opacity="0.5"/>
+      <line x1="770.0" y1="502" x2="1030.4" y2="502" marker-start="url(#arr)" marker-end="url(#arr)"/>
+      <text x="900.2" y="517" text-anchor="middle" font-weight="600">420.0 mm (Frame Depth Y)</text>
+    </g>
+
+    <!-- Annotated Right-Side Legend Callouts -->
+    <g font-size="10" fill="#cbd5e1">
+      <text x="1052" y="135" fill="#38bdf8" font-weight="600">Upper Cool XY Gantry (&lt;45 C)</text>
+      <text x="1052" y="175" fill="#22d3ee">200x200x4 Borosilicate + 5015 Air Knife</text>
+      <text x="1052" y="195" fill="#fbbf24">2x 300W Quartz IR Lamps (45 deg aimed)</text>
+      <text x="1052" y="232" fill="#e2e8f0">12x370 Wall Slot + 250C Silicone Lips</text>
+      <text x="1052" y="260" fill="#38bdf8">Cool Corridors: 80mm Front / 70mm Rear</text>
+      <text x="1052" y="334" fill="#f59e0b">20 mm Ceramic Fiber Thermal Bulkhead</text>
+      <text x="1052" y="405" fill="#94a3b8">Lower Cool Bay: Pushrods &amp; Controls</text>
+    </g>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 3: TOP PLAN VIEW OF POWDER DECK (X-Y PLANE AT Z = 390 mm)          -->
+  <!-- Aligned along X with View 1: Xf=0..500 -> x=135..445; Yf=0..420 -> y=870..609.6 -->
+  <!-- ======================================================================= -->
+  <g id="view-top">
+    <text x="135" y="566" fill="#e2e8f0" font-size="15" font-weight="700">VIEW 3: TOP PLAN VIEW — POWDER DECK (X-Y PLANE AT Z = 390 mm)</text>
+    <text x="135" y="584" fill="#94a3b8" font-size="11">Scale: 0.62x | Aligned with Front Section X-Axis | Front Y = 0 at Bottom</text>
+
+    <!-- Frame Perimeter (500 x 420 -> x=135..445, y=609.6..870.0) -->
+    <rect x="135.0" y="609.6" width="310.0" height="260.4" fill="#0f172a" stroke="#64748b" stroke-width="1.5"/>
+    <!-- Front Cool Corridor (Yf=20..100 -> y=808.0..857.6) -->
+    <rect x="147.4" y="808.0" width="285.2" height="49.6" fill="#0ea5e9" fill-opacity="0.10"/>
+    <text x="290" y="836" fill="#38bdf8" font-size="10" text-anchor="middle">Front Cool Corridor (80 mm) — MGN12H + Stepper</text>
+    <!-- Rear Cool Corridor (Yf=330..400 -> y=622.0..665.4) -->
+    <rect x="147.4" y="622.0" width="285.2" height="43.4" fill="#0ea5e9" fill-opacity="0.10"/>
+    <text x="290" y="647" fill="#38bdf8" font-size="10" text-anchor="middle">Rear Cool Corridor (70 mm) — MGN12H + GT2 Belt</text>
+
+    <!-- 25 mm Ceramic Insulation Ring around Hot Chamber -->
+    <rect x="147.4" y="665.4" width="285.2" height="142.6" fill="url(#insulHatch)" stroke="#f59e0b" stroke-width="1"/>
+    <!-- Hot Chamber Inner Deck (Xf=45..455 -> 162.9..417.1; Yf=125..305 -> 680.9..792.5) -->
+    <rect x="162.9" y="680.9" width="254.2" height="111.6" fill="#1e293b" stroke="#cbd5e1" stroke-width="1"/>
+
+    <!-- Feed Cylinder Bore (Xf=93..195 -> 192.7..255.9; Yf=164..266 -> 705.1..768.3) -->
+    <rect x="190.8" y="703.2" width="67.0" height="67.0" fill="none" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="192.7" y="705.1" width="63.2" height="63.2" fill="#475569" stroke="#f8fafc" stroke-width="1.2"/>
+    <text x="224.3" y="735.0" fill="#f8fafc" font-size="10" text-anchor="middle" font-weight="600">FEED</text>
+    <text x="224.3" y="747.0" fill="#cbd5e1" font-size="8" text-anchor="middle">102x102</text>
+
+    <!-- Build Cylinder Bore (Xf=233..335 -> 279.5..342.7; Yf=164..266 -> 705.1..768.3) -->
+    <rect x="277.6" y="703.2" width="67.0" height="67.0" fill="none" stroke="#94a3b8" stroke-width="1"/>
+    <rect x="279.5" y="705.1" width="63.2" height="63.2" fill="#475569" stroke="#f8fafc" stroke-width="1.2"/>
+    <text x="311.1" y="735.0" fill="#f8fafc" font-size="10" text-anchor="middle" font-weight="600">BUILD</text>
+    <text x="311.1" y="747.0" fill="#cbd5e1" font-size="8" text-anchor="middle">102x102</text>
+
+    <!-- Dashed 140x140 Optical Aperture Overhead (center 311.1, 736.7) -->
+    <rect x="267.7" y="693.3" width="86.8" height="86.8" fill="none" stroke="#38bdf8" stroke-width="1.2" stroke-dasharray="4 3"/>
+
+    <!-- Overflow Slot (Xf=356..391 -> 355.7..377.4; Yf=160..270 -> 702.6..770.8) -->
+    <rect x="355.7" y="702.6" width="21.7" height="68.2" fill="#0b1220" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="366.5" y="738.0" fill="#f59e0b" font-size="8" text-anchor="middle" transform="rotate(-90 366.5 738.0)">OVERFLOW 35x110</text>
+
+    <!-- Roller at Xf=68 (x=177.2) + Axle Yf=60..365 (y=643.7..832.8) -->
+    <rect x="169.4" y="687.1" width="15.5" height="99.2" rx="2" fill="#cbd5e1" fill-opacity="0.7" stroke="#f8fafc" stroke-width="1"/>
+    <line x1="177.2" y1="643.7" x2="177.2" y2="832.8" stroke="#f8fafc" stroke-width="2"/>
+    <!-- Right Turnaround Ghost -->
+    <rect x="390.7" y="687.1" width="15.5" height="99.2" rx="2" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3 2"/>
+
+    <!-- Plan Dimension Lines -->
+    <g stroke="#38bdf8" stroke-width="1" fill="#38bdf8" font-size="10">
+      <line x1="106" y1="609.6" x2="106" y2="870.0" marker-start="url(#arr)" marker-end="url(#arr)"/>
+      <text x="94" y="740" text-anchor="middle" transform="rotate(-90 94 740)" font-weight="600">420.0 mm (Y)</text>
+      <text x="290" y="892" text-anchor="middle" fill="#94a3b8">Dashed blue square = 140x140 mm overhead Borosilicate optical aperture centered over Build Well (284, 215)</text>
+    </g>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- VIEW 4: DETAIL A (5:1 SECTION OF BOLTED WALL + SANDWICH PTFE PISTON)    -->
+  <!-- Box: x = 735..1355, y = 555..815                                        -->
+  <!-- ======================================================================= -->
+  <g id="view-detail">
+    <text x="735" y="566" fill="#e2e8f0" font-size="15" font-weight="700">VIEW 4: DETAIL A (5:1) — ZERO-WELD CYLINDER &amp; SANDWICH PTFE PISTON</text>
+    <text x="735" y="584" fill="#94a3b8" font-size="11">Matched 304 SS (or Mild Steel) Cylinder &amp; Plates = Zero Differential Thermal Seizure at 200 C</text>
+
+    <rect x="735" y="596" width="625" height="218" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+
+    <!-- Left Cylinder Wall (3 mm Steel -> 16 px wide) -->
+    <rect x="815" y="612" width="16" height="175" fill="url(#steelHatch)" stroke="#cbd5e1" stroke-width="1.4"/>
+    <!-- External L20x20x3 Angle Cleat + Red RTV Seam + M5 Bolt -->
+    <path d="M 799 635 L 815 635 L 815 765 L 799 765 Z" fill="#475569" stroke="#cbd5e1" stroke-width="1"/>
+    <rect x="812" y="640" width="3" height="120" fill="#ef4444"/>
+    <rect x="790" y="654" width="46" height="9" fill="#94a3b8"/>
+    <rect x="790" y="736" width="46" height="9" fill="#94a3b8"/>
+
+    <!-- 0.50 mm Steel Radial Gap (x=831..853 -> exaggerated 22 px for clarity) -->
+    <!-- Top 4 mm Steel Plate (101.0 mm) -->
+    <rect x="853" y="648" width="230" height="26" fill="url(#steelHatch)" stroke="#e2e8f0" stroke-width="1.5"/>
+    <!-- Center 2 mm Virgin PTFE Wiper (101.9 mm -> reaches almost to cylinder wall!) -->
+    <rect x="834" y="674" width="249" height="14" fill="#38bdf8" fill-opacity="0.75" stroke="#bae6fd" stroke-width="1.4"/>
+    <!-- Bottom 4 mm Steel Carrier Plate (101.0 mm) -->
+    <rect x="853" y="688" width="230" height="26" fill="url(#steelHatch)" stroke="#e2e8f0" stroke-width="1.5"/>
+
+    <!-- Countersunk M5 SS Clamp Screw -->
+    <polygon points="915,648 935,648 929,656 921,656" fill="#e2e8f0"/>
+    <rect x="921" y="656" width="8" height="68" fill="#cbd5e1"/>
+    <rect x="916" y="714" width="18" height="9" fill="#94a3b8"/>
+
+    <!-- 12 mm SS Pushrod -->
+    <rect x="1005" y="714" width="36" height="72" fill="#94a3b8" stroke="#e2e8f0" stroke-width="1.2"/>
+
+    <!-- Callouts inside Detail A -->
+    <g font-size="10.5" fill="#e2e8f0">
+      <text x="1098" y="664" font-weight="600">Top Plate: 101.0 x 101.0 x 4 mm Steel</text>
+      <text x="1098" y="685" fill="#38bdf8" font-weight="600">Wiper: 101.9 x 101.9 x 2 mm Virgin PTFE</text>
+      <text x="1098" y="706" font-weight="600">Bottom Plate: 101.0 x 101.0 x 4 mm Steel</text>
+      <text x="1098" y="730" fill="#94a3b8">4x Flush Countersunk M5 SS Screws</text>
+      <text x="1098" y="754" fill="#94a3b8">12 mm 304 SS Pushrod to Cool Bay</text>
+      <text x="748" y="628" fill="#f87171" font-size="10">L20 Angle +</text>
+      <text x="748" y="640" fill="#f87171" font-size="10">Red RTV</text>
+      <text x="842" y="632" fill="#fbbf24" font-size="10" text-anchor="middle" font-weight="700">0.50 mm Gap</text>
+      <line x1="831" y1="638" x2="853" y2="638" stroke="#fbbf24" stroke-width="1.5"/>
+    </g>
+  </g>
+
+  <!-- ======================================================================= -->
+  <!-- ENGINEERING TITLE BLOCK (Bottom Right)                                  -->
+  <!-- ======================================================================= -->
+  <g id="title-block">
+    <rect x="735" y="832" width="625" height="114" fill="#0f172a" stroke="#64748b" stroke-width="1.8"/>
+    <line x1="735" y1="870" x2="1360" y2="870" stroke="#475569" stroke-width="1"/>
+    <line x1="1128" y1="832" x2="1128" y2="946" stroke="#475569" stroke-width="1"/>
+    <line x1="1128" y1="908" x2="1360" y2="908" stroke="#475569" stroke-width="1"/>
+
+    <text x="748" y="856" fill="#f8fafc" font-size="13" font-weight="700">STAGE 1 PA6 NYLON SLS (100x100x100 mm)</text>
+    <text x="748" y="892" fill="#38bdf8" font-size="11" font-weight="600">SLS-Powder-Bed-Fusion | Home-Tools + FDM Build</text>
+    <text x="748" y="914" fill="#94a3b8" font-size="9.5">Frame: 500x420x640 mm (2020) | 5W 450nm | 220 C Hot Zone</text>
+    <text x="748" y="932" fill="#f59e0b" font-size="9.5">HSE: Class 1 Shell, Dual Interlocks, OD6+, P100, HEPA, RCD</text>
+
+    <text x="1142" y="855" fill="#cbd5e1" font-size="10.5">UNITS: MILLIMETERS (mm)</text>
+    <text x="1142" y="893" fill="#cbd5e1" font-size="10.5">REV: 1.0 (2026-12-18)</text>
+    <text x="1142" y="931" fill="#cbd5e1" font-size="10.5">ORIGIN: FRONT-LEFT-BOTTOM</text>
+  </g>
+</svg>

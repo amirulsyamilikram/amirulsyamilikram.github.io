@@ -1,95 +1,129 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroSchematic from '../components/HeroSchematic.astro';
-import ProjectDiagram from '../components/ProjectDiagram.astro';
 import { profile } from '../data/profile';
-import { getFeaturedProject, projectCategories, projects } from '../data/projects';
+import { getAllBlueprints, projectCategories, projects } from '../data/projects';
 import { withBase } from '../utils/paths';
 
-const featured = getFeaturedProject();
-const hasFullContact = Boolean(profile.email && profile.cvPdfPath);
+const blueprints = getAllBlueprints();
 ---
 
 <BaseLayout
-  title={`${profile.brandName} | Mechanical Engineering Portfolio`}
+  title={`${profile.shortName} | Mechanical Engineering Portfolio`}
   description={profile.heroSummary}
 >
-  <!-- Section 1: Hero Cover -->
+  <!-- 1. Home / Hero -->
   <section class="border-b border-line bg-paper">
-    <div class="container-dossier py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-      <div class="lg:col-span-7 min-w-0">
-        <h1 class="text-[clamp(2.5rem,5.2vw,4.1rem)] font-bold tracking-[-0.03em] leading-[1.04] text-ink">
-          {profile.shortName}
-        </h1>
-        <p class="mt-3 font-mono text-xs sm:text-sm text-accent tabular-nums">
-          {profile.positioning}
-        </p>
-        <p class="mt-5 text-lg sm:text-xl font-medium leading-snug text-ink max-w-[40ch]">
-          {profile.headline}
-        </p>
-        <p class="mt-4 text-base leading-relaxed text-ink-muted max-w-[60ch]">
-          {profile.heroSummary}
-        </p>
-        <div class="mt-7 flex flex-wrap items-center gap-3">
-          <a href={withBase('/#work')} class="btn-primary">
-            Explore projects
-          </a>
-          {profile.linkedinUrl && (
-            <a
-              href={profile.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-secondary"
-            >
-              LinkedIn profile
+    <div class="container-dossier py-12 sm:py-16 md:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 min-w-0">
+          <p class="text-sm font-medium text-accent">
+            <span class="block sm:inline">Mechanical Engineering Student at UTeM</span>
+            <span aria-hidden="true" class="hidden sm:inline mx-1.5 text-line-strong">|</span>
+            <span class="block sm:inline">Second Lieutenant (Wataniah)</span>
+          </p>
+          <h1 class="mt-3 text-[clamp(2.2rem,4.6vw,3.45rem)] font-bold tracking-[-0.03em] leading-[1.08] text-ink">
+            {profile.shortName}
+          </h1>
+          <p class="mt-3 text-lg sm:text-xl font-medium leading-snug text-ink/90 max-w-[42ch]">
+            {profile.headline}
+          </p>
+          <p class="mt-4 text-base leading-relaxed text-ink-muted max-w-[58ch]">
+            {profile.heroSummary}
+          </p>
+
+          <div class="mt-7 flex flex-wrap items-center gap-3">
+            <a href={withBase('/#projects')} class="btn-primary">
+              View projects
             </a>
-          )}
-          <a
-            href={withBase('/#contact')}
-            class="inline-flex min-h-[44px] items-center px-2 text-sm font-medium text-ink-muted hover:text-accent hover:underline transition-colors duration-150"
-          >
-            Contact &amp; CV
-          </a>
+            {profile.cvPdfPath && (
+              <a
+                href={withBase(profile.cvPdfPath)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+              >
+                Download CV (PDF)
+              </a>
+            )}
+            <a
+              href={withBase('/#blueprints')}
+              class="inline-flex min-h-[44px] items-center px-2 text-sm font-medium text-ink-muted underline decoration-line-strong underline-offset-4 hover:text-accent hover:decoration-accent transition-colors duration-150"
+            >
+              Open-source blueprints
+            </a>
+          </div>
         </div>
-        <dl class="mt-9 pt-6 border-t border-line grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-2xl">
-          <div>
-            <dt class="text-xs text-ink-muted">Target region</dt>
-            <dd class="mt-1 text-sm font-medium text-ink">{profile.locationBase}</dd>
-          </div>
-          <div>
-            <dt class="text-xs text-ink-muted">Availability</dt>
-            <dd class="mt-1 text-sm font-medium text-ink tabular-nums">{profile.availability}</dd>
-          </div>
-          <div class="col-span-2 sm:col-span-1">
-            <dt class="text-xs text-ink-muted">Focus</dt>
-            <dd class="mt-1 text-sm font-medium text-ink">Documentation, reliability, project controls</dd>
-          </div>
-        </dl>
+
+        <div class="lg:col-span-5 min-w-0">
+          <figure class="photo-frame">
+            <img
+              src={withBase(profile.heroPhoto.src)}
+              alt={profile.heroPhoto.alt}
+              class="w-full aspect-[4/3] object-cover"
+              style={`object-position: ${profile.heroPhoto.position ?? 'center'};`}
+              loading="eager"
+              decoding="async"
+            />
+            <figcaption class="photo-caption">
+              {profile.heroPhoto.caption}
+            </figcaption>
+          </figure>
+        </div>
       </div>
 
-      <div class="lg:col-span-5 min-w-0">
-        <HeroSchematic />
+      <dl class="mt-10 pt-6 border-t border-line grid grid-cols-2 lg:grid-cols-4 gap-6">
+        {profile.quickFacts.map((fact) => (
+          <div>
+            <dt class="text-xs text-ink-muted">{fact.label}</dt>
+            <dd class="mt-1 text-sm font-semibold text-ink tabular-nums">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- 2. About -->
+  <section id="about" class="border-b border-line bg-surface">
+    <div class="container-dossier py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+      <div class="lg:col-span-7 min-w-0">
+        <h2 class="text-[clamp(1.65rem,2.8vw,2.2rem)] font-bold tracking-[-0.025em] leading-[1.15]">
+          About me
+        </h2>
+        <div class="mt-5 space-y-4 text-base leading-relaxed text-ink-muted max-w-[64ch]">
+          {profile.aboutParagraphs.map((paragraph) => (
+            <p>{paragraph}</p>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 min-w-0 space-y-5">
+        {profile.focusAreas.map((area) => (
+          <div class="rounded-xl border border-line bg-paper p-5">
+            <h3 class="text-base font-semibold text-ink">{area.title}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{area.description}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Section 2: Selected Projects Visual Gallery -->
-  <section id="work" class="border-b border-line bg-surface">
-    <div class="container-dossier py-16 md:py-24">
-      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-line">
-        <div class="max-w-xl min-w-0">
-          <h2 class="text-[clamp(1.85rem,3.2vw,2.5rem)] font-bold tracking-[-0.025em] leading-[1.12]">
-            Selected projects and placements
+  <!-- 3. Engineering Projects -->
+  <section id="projects" class="border-b border-line bg-paper">
+    <div class="container-dossier py-14 md:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-7 border-b border-line">
+        <div class="max-w-xl">
+          <h2 class="text-[clamp(1.65rem,2.8vw,2.2rem)] font-bold tracking-[-0.025em] leading-[1.15]">
+            Engineering projects &amp; placements
           </h2>
-          <p class="mt-3 text-base text-ink-muted max-w-[54ch]">
-            Visual briefs covering single-fan GPU thermal auditing, industrial R&amp;D, aerospace precision manufacturing, and engineering optimization.
+          <p class="mt-2.5 text-base text-ink-muted">
+            Real photos, clear summaries, and downloadable PDF blueprints for every documented build and industrial track.
           </p>
         </div>
 
         <div
           role="group"
-          aria-label="Filter projects by discipline"
-          class="flex flex-wrap sm:flex-nowrap shrink-0 items-center gap-1"
+          aria-label="Filter projects"
+          class="flex flex-wrap items-center gap-1.5"
         >
           {projectCategories.map((cat, idx) => (
             <button
@@ -108,28 +142,39 @@ const hasFullContact = Boolean(profile.email && profile.cvPdfPath);
         Showing {projects.length} projects.
       </p>
 
-      <div id="project-list" class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+      <div id="project-list" class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
         {projects.map((project) => (
           <article
             data-project-item
             data-category={project.category}
-            class="group flex flex-col border border-line bg-paper transition-colors duration-200 hover:border-ink"
+            class="group flex flex-col overflow-hidden rounded-xl border border-line bg-surface transition-colors duration-150 hover:border-line-strong"
           >
             <a
               href={withBase(`/projects/${project.slug}/`)}
-              aria-label={`Open ${project.shortTitle} case study`}
-              class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+              class="block overflow-hidden border-b border-line bg-surface-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
             >
-              <ProjectDiagram type={project.diagramType} variant="thumbnail" />
+              <img
+                src={withBase(project.heroPhoto.src)}
+                alt={project.heroPhoto.alt}
+                class:list={[
+                  'w-full aspect-[16/10] transition-transform duration-300 group-hover:scale-[1.02]',
+                  project.heroPhoto.aspect === 'auto' ? 'object-contain bg-white p-2' : 'object-cover',
+                ]}
+                style={project.heroPhoto.position ? `object-position: ${project.heroPhoto.position};` : undefined}
+                loading="lazy"
+                decoding="async"
+              />
             </a>
 
-            <div class="flex flex-1 flex-col p-6">
-              <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs">
-                <span class="font-medium text-accent">{project.categoryLabel}</span>
+            <div class="flex flex-1 flex-col p-5 sm:p-6">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-medium text-accent">
+                  {project.badge ?? project.categoryLabel}
+                </span>
                 <span class="font-mono text-ink-muted tabular-nums">{project.period}</span>
               </div>
 
-              <h3 class="mt-3 text-xl font-semibold tracking-[-0.02em] leading-snug text-ink">
+              <h3 class="mt-2.5 text-lg sm:text-xl font-semibold tracking-[-0.015em] leading-snug text-ink">
                 <a
                   href={withBase(`/projects/${project.slug}/`)}
                   class="hover:text-accent transition-colors duration-150"
@@ -138,24 +183,31 @@ const hasFullContact = Boolean(profile.email && profile.cvPdfPath);
                 </a>
               </h3>
 
-              <p class="mt-1 text-xs font-medium text-ink-muted">
-                {project.organization} | {project.location}
+              <p class="mt-1 text-xs text-ink-muted">
+                {project.organization} &middot; {project.location}
               </p>
 
               <p class="mt-3 text-sm leading-relaxed text-ink-muted flex-1">
                 {project.summary}
               </p>
 
-              <div class="mt-5 pt-4 border-t border-line flex items-center justify-between gap-4">
-                <span class="text-xs text-ink-muted truncate">
-                  {project.specs[0].label}: <span class={project.specs[0].mono ? 'font-mono text-ink tabular-nums' : 'text-ink'}>{project.specs[0].value}</span>
-                </span>
+              <div class="mt-5 pt-4 border-t border-line flex flex-wrap items-center justify-between gap-3">
                 <a
                   href={withBase(`/projects/${project.slug}/`)}
-                  class="shrink-0 text-sm font-medium text-accent hover:text-accent-hover hover:underline transition-colors duration-150"
+                  class="text-sm font-medium text-ink hover:text-accent hover:underline transition-colors duration-150"
                 >
-                  View brief
+                  Read case study
                 </a>
+                {project.blueprint && (
+                  <a
+                    href={withBase(project.blueprint.pdfPath)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="text-sm font-medium text-accent hover:text-accent-hover hover:underline transition-colors duration-150"
+                  >
+                    Open PDF blueprint
+                  </a>
+                )}
               </div>
             </div>
           </article>
@@ -164,152 +216,306 @@ const hasFullContact = Boolean(profile.email && profile.cvPdfPath);
     </div>
   </section>
 
-  <!-- Section 3: Featured Case Study Spotlight -->
-  <section id="featured" class="border-b border-line bg-surface-subtle">
-    <div class="container-dossier py-16 md:py-24">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-line-strong/40">
-        <div class="min-w-0">
-          <h2 class="text-[clamp(1.75rem,3vw,2.45rem)] font-bold tracking-[-0.025em] leading-[1.15] max-w-[26ch]">
-            {featured.shortTitle}
-          </h2>
-          <p class="mt-2 text-sm text-ink-muted">
-            Featured Final Year Project | Supervised by Dr. Muhammad Zulfattah Bin Zakaria
-          </p>
-        </div>
-        <p class="font-mono text-xs text-ink-muted tabular-nums">
-          {featured.specs[0].value} | {featured.period}
-        </p>
-      </div>
-
-      <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-        <div class="lg:col-span-7 min-w-0">
-          <ProjectDiagram type={featured.diagramType} caption={featured.diagramCaption} />
-        </div>
-
-        <div class="lg:col-span-5 min-w-0 flex flex-col justify-between gap-6">
-          <div>
-            <h3 class="text-lg font-semibold text-ink leading-snug">
-              {featured.title}
-            </h3>
-            <p class="mt-3 text-base leading-relaxed text-ink-muted">
-              {featured.summary}
-            </p>
-            <p class="mt-4 border border-accent/25 bg-accent-soft/60 p-4 text-sm leading-relaxed text-ink">
-              {featured.spotlightNote}
-            </p>
-
-            <dl class="mt-6 border-t border-line divide-y divide-line">
-              {featured.specs.map((spec) => (
-                <div class="py-2.5 flex items-baseline justify-between gap-4 text-sm">
-                  <dt class="text-ink-muted shrink-0">{spec.label}</dt>
-                  <dd class:list={['text-ink text-right font-medium', spec.mono && 'font-mono text-xs tabular-nums']}>
-                    {spec.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
-
-          <div>
-            <a href={withBase(`/projects/${featured.slug}/`)} class="btn-primary">
-              Open technical brief
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Section 4: Target Scope & Value -->
-  <section id="scope" class="border-b border-line bg-paper">
-    <div class="container-dossier py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
-      <div class="lg:col-span-4 min-w-0">
-        <h2 class="text-[clamp(1.75rem,3vw,2.35rem)] font-bold tracking-[-0.025em] leading-[1.15]">
-          Where this background fits
+  <!-- 4. Open-Source & PDF Blueprints Library -->
+  <section id="blueprints" class="border-b border-line bg-surface">
+    <div class="container-dossier py-14 md:py-20">
+      <div class="max-w-2xl pb-7 border-b border-line">
+        <h2 class="text-[clamp(1.65rem,2.8vw,2.2rem)] font-bold tracking-[-0.025em] leading-[1.15]">
+          Open-source blueprints &amp; PDF documents
         </h2>
-        <p class="mt-4 text-base leading-relaxed text-ink-muted max-w-[42ch]">
-          {profile.targetIntro}
+        <p class="mt-2.5 text-base text-ink-muted">
+          Downloadable technical sheets, open-source hardware blueprints (CC BY 4.0), and my public one-page CV. Every number and claim is verified against source reports.
         </p>
       </div>
 
-      <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-8 min-w-0">
-        {profile.targetAreas.map((area) => (
-          <div class="border-t-2 border-ink pt-5 flex flex-col">
-            <h3 class="text-lg font-semibold leading-snug text-ink">
-              {area.title}
-            </h3>
-            <p class="mt-3 text-sm leading-relaxed text-ink-muted flex-1">
-              {area.description}
-            </p>
-            <p class="mt-4 pt-3 border-t border-line text-xs text-ink-muted">
-              <span class="font-medium text-ink">Sectors:</span> {area.sectors}
-            </p>
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-4">
+        {blueprints.map((doc) => (
+          <div class="rounded-xl border border-line bg-paper p-5 flex flex-col justify-between gap-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-medium text-accent">{doc.badge}</span>
+                <span class="font-mono text-ink-muted">{doc.format} &middot; {doc.pages}</span>
+              </div>
+              <h3 class="mt-2 text-base font-semibold text-ink">{doc.title}</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{doc.summary}</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a
+                href={withBase(doc.pdfPath)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary !min-h-[40px] !py-2 !px-4 text-sm"
+              >
+                Open PDF
+              </a>
+              <a
+                href={withBase(doc.pdfPath)}
+                download
+                class="text-sm font-medium text-ink-muted hover:text-ink hover:underline transition-colors duration-150"
+              >
+                Download
+              </a>
+            </div>
           </div>
         ))}
+
+        {profile.cvPdfPath && (
+          <div class="md:col-span-2 rounded-xl border border-ink/20 bg-surface-subtle p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="max-w-xl">
+              <div class="flex flex-wrap items-center gap-3 text-xs">
+                <span class="font-semibold text-ink">Curriculum Vitae</span>
+                <span class="font-mono text-ink-muted">PDF &middot; 1 page</span>
+              </div>
+              <h3 class="mt-2 text-base font-semibold text-ink">Amirul Syamil Ikram CV</h3>
+              <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">
+                Clean, ATS-friendly one-page summary covering education, industrial placements, projects, PALAPES commissioning, certifications, and skills.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 shrink-0">
+              <a
+                href={withBase(profile.cvPdfPath)}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary !min-h-[40px] !py-2 !px-4 text-sm"
+              >
+                Open CV (PDF)
+              </a>
+              <a
+                href={withBase(profile.cvPdfPath)}
+                download
+                class="text-sm font-medium text-ink-muted hover:text-ink hover:underline transition-colors duration-150"
+              >
+                Download
+              </a>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   </section>
 
-  <!-- Section 5: Experience & Academic Ledger -->
-  <section id="experience" class="border-b border-line bg-surface">
-    <div class="container-dossier py-16 md:py-24">
-      <div class="max-w-2xl pb-8 border-b border-line">
-        <h2 class="text-[clamp(1.75rem,3vw,2.4rem)] font-bold tracking-[-0.025em] leading-[1.15]">
-          Experience and education
+  <!-- 5. Experience & Military Leadership -->
+  <section id="experience" class="border-b border-line bg-paper">
+    <div class="container-dossier py-14 md:py-20">
+      <div class="max-w-2xl pb-7 border-b border-line">
+        <h2 class="text-[clamp(1.65rem,2.8vw,2.2rem)] font-bold tracking-[-0.025em] leading-[1.15]">
+          Industrial experience
         </h2>
-        <p class="mt-3 text-base text-ink-muted">
-          Chronological record of industrial placements, aerospace manufacturing training, and mechanical engineering qualifications across Malaysia and Singapore.
+        <p class="mt-2.5 text-base text-ink-muted">
+          Hands-on roles in R&amp;D signage engineering and precision aerospace CNC manufacturing across Malaysia and Singapore.
         </p>
       </div>
 
       <ol class="divide-y divide-line border-b border-line">
-        {profile.timeline.map((entry) => (
-          <li class="py-7 md:py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8">
-            <div class="lg:col-span-3 min-w-0">
-              <p class="font-mono text-xs text-ink tabular-nums">{entry.period}</p>
-              <p class="mt-1 text-xs text-ink-muted">
-                {entry.type} | {entry.location}
-              </p>
-            </div>
+        {profile.experience.map((job) => (
+          <li class="py-8 md:py-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+              <div class="lg:col-span-3 min-w-0">
+                <p class="font-mono text-xs text-ink font-medium tabular-nums">{job.period}</p>
+                <p class="mt-1 text-xs text-ink-muted">{job.duration}</p>
+                <p class="mt-0.5 text-xs text-ink-muted">{job.location}</p>
+              </div>
 
-            <div class="lg:col-span-9 min-w-0">
-              <h3 class="text-lg sm:text-xl font-semibold text-ink leading-snug">
-                {entry.role}
-              </h3>
-              <p class="mt-0.5 text-sm font-medium text-accent">
-                {entry.organization}
-              </p>
-              <ul class="mt-3 space-y-1.5 text-sm leading-relaxed text-ink-muted max-w-[68ch] list-disc pl-5">
-                {entry.highlights.map((item) => (
-                  <li>{item}</li>
-                ))}
-              </ul>
+              <div class="lg:col-span-9 min-w-0">
+                <h3 class="text-lg sm:text-xl font-semibold text-ink leading-snug">{job.role}</h3>
+                <p class="mt-0.5 text-sm font-medium text-accent">{job.organization}</p>
+                <p class="mt-3 text-sm sm:text-base leading-relaxed text-ink-muted max-w-[64ch]">
+                  {job.summary}
+                </p>
+                <ul class="mt-3 space-y-1.5 text-sm leading-relaxed text-ink-muted max-w-[64ch] list-disc pl-5">
+                  {job.bullets.map((bullet) => (
+                    <li>{bullet}</li>
+                  ))}
+                </ul>
+
+                {job.photos.length > 0 && (
+                  <div
+                    class:list={[
+                      'mt-5 grid gap-4 items-start',
+                      job.photos.length === 1 ? 'grid-cols-1 max-w-lg' : 'grid-cols-1 sm:grid-cols-3',
+                    ]}
+                  >
+                    {job.photos.map((photo) => (
+                      <figure class="photo-frame">
+                        <img
+                          src={withBase(photo.src)}
+                          alt={photo.alt}
+                          class:list={[
+                            'w-full',
+                            photo.aspect === '16/10'
+                              ? 'aspect-[16/10] object-cover'
+                              : photo.aspect === '3/4'
+                              ? 'aspect-[3/4] object-cover'
+                              : 'aspect-[4/3] object-cover',
+                          ]}
+                          loading="lazy"
+                          decoding="async"
+                        />
+                        <figcaption class="photo-caption">{photo.caption}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                )}
+
+                {job.privacyNote && (
+                  <p class="mt-3 text-xs text-ink-muted">{job.privacyNote}</p>
+                )}
+              </div>
             </div>
           </li>
         ))}
       </ol>
+
+      <!-- Leadership & Military Commissioning -->
+      <div class="mt-12 rounded-xl border border-line bg-surface p-6 sm:p-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 min-w-0">
+            <p class="text-xs font-medium text-accent">Leadership &amp; Military Service</p>
+            <h3 class="mt-2 text-2xl font-bold tracking-[-0.02em] text-ink leading-tight">
+              {profile.leadership.rank}
+            </h3>
+            <p class="mt-1 text-sm font-medium text-ink-muted">
+              {profile.leadership.title}, {profile.leadership.organization}
+            </p>
+            <p class="mt-1 font-mono text-xs text-ink-muted tabular-nums">
+              {profile.leadership.period} &middot; Commissioned {profile.leadership.commissioningDate}
+            </p>
+            <p class="mt-4 text-sm sm:text-base leading-relaxed text-ink-muted">
+              {profile.leadership.summary}
+            </p>
+            <ul class="mt-4 space-y-1.5 text-sm leading-relaxed text-ink-muted list-disc pl-5">
+              {profile.leadership.bullets.map((bullet) => (
+                <li>{bullet}</li>
+              ))}
+            </ul>
+            <div class="mt-5">
+              <a
+                href={profile.leadership.linkedinPostUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary !min-h-[40px] !py-2 !px-4 text-sm"
+              >
+                View LinkedIn commissioning post
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 min-w-0 space-y-4">
+            <figure class="photo-frame">
+              <img
+                src={withBase(profile.leadership.photos[0].src)}
+                alt={profile.leadership.photos[0].alt}
+                class="w-full aspect-[4/3] object-cover"
+                style={`object-position: ${profile.leadership.photos[0].position ?? 'center'};`}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="photo-caption">{profile.leadership.photos[0].caption}</figcaption>
+            </figure>
+            <figure class="photo-frame">
+              <img
+                src={withBase(profile.leadership.photos[1].src)}
+                alt={profile.leadership.photos[1].alt}
+                class="w-full h-auto object-contain bg-white"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="photo-caption">{profile.leadership.photos[1].caption}</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Section 6: Technical Capabilities Matrix -->
-  <section id="capabilities" class="border-b border-line bg-paper">
-    <div class="container-dossier py-16 md:py-24">
-      <div class="max-w-2xl pb-8 border-b border-line">
-        <h2 class="text-[clamp(1.75rem,3vw,2.4rem)] font-bold tracking-[-0.025em] leading-[1.15]">
-          Technical capabilities
+  <!-- 6. Education & Certifications -->
+  <section id="education" class="border-b border-line bg-surface">
+    <div class="container-dossier py-14 md:py-20">
+      <div class="max-w-2xl pb-7 border-b border-line">
+        <h2 class="text-[clamp(1.65rem,2.8vw,2.2rem)] font-bold tracking-[-0.025em] leading-[1.15]">
+          Education &amp; certifications
         </h2>
-        <p class="mt-3 text-base text-ink-muted">
-          Core engineering methods, documentation standards, and software tools backed by coursework and industrial placements.
+        <p class="mt-2.5 text-base text-ink-muted">
+          Academic qualifications and verified professional credentials.
         </p>
       </div>
 
-      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-line bg-surface divide-y sm:divide-y-0 sm:divide-x divide-line">
-        {profile.capabilities.map((group) => (
-          <div class="p-6 flex flex-col border-b lg:border-b-0 border-line last:border-b-0 sm:[&:nth-child(n+3)]:border-t sm:[&:nth-child(n+3)]:border-line lg:[&:nth-child(n+3)]:border-t-0">
-            <h3 class="text-base font-semibold text-ink pb-3 border-b border-line">
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        {profile.education.map((edu) => (
+          <div class="rounded-xl border border-line bg-paper p-6 flex flex-col">
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+              <span class="font-mono text-ink-muted tabular-nums">{edu.period}</span>
+              <span class="font-mono font-medium text-accent tabular-nums">
+                {edu.cgpa}{edu.extras ? ` | ${edu.extras}` : ''}
+              </span>
+            </div>
+            <h3 class="mt-3 text-lg font-semibold text-ink leading-snug">{edu.degree}</h3>
+            <p class="mt-1 text-sm font-medium text-ink-muted">
+              {edu.institution} &middot; {edu.location}
+            </p>
+            <ul class="mt-4 space-y-1.5 text-sm leading-relaxed text-ink-muted list-disc pl-5">
+              {edu.details.map((detail) => (
+                <li>{detail}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <h3 class="mt-12 text-lg font-semibold text-ink">Earned certifications</h3>
+      <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        {profile.certifications.map((cert) => (
+          <div class="rounded-xl border border-line bg-paper p-5 flex flex-col gap-4">
+            <div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-medium text-accent">{cert.date}</span>
+                {cert.credentialId && (
+                  <span class="font-mono text-ink-muted">ID: {cert.credentialId}</span>
+                )}
+              </div>
+              <h4 class="mt-2 text-base font-semibold text-ink">{cert.title}</h4>
+              <p class="mt-1 text-sm text-ink-muted">{cert.issuer}</p>
+              {cert.note && (
+                <p class="mt-2 text-xs leading-relaxed text-ink-muted">{cert.note}</p>
+              )}
+            </div>
+            {cert.image && (
+              <figure class="photo-frame">
+                <img
+                  src={withBase(cert.image.src)}
+                  alt={cert.image.alt}
+                  class="w-full h-auto object-contain bg-white"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <figcaption class="photo-caption">{cert.image.caption}</figcaption>
+              </figure>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Skills -->
+  <section id="skills" class="border-b border-line bg-paper">
+    <div class="container-dossier py-14 md:py-20">
+      <div class="max-w-2xl pb-7 border-b border-line">
+        <h2 class="text-[clamp(1.65rem,2.8vw,2.2rem)] font-bold tracking-[-0.025em] leading-[1.15]">
+          Skills &amp; tools
+        </h2>
+        <p class="mt-2.5 text-base text-ink-muted">
+          Core engineering, manufacturing, quality, and documentation skills backed by coursework and industrial placements.
+        </p>
+      </div>
+
+      <div class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {profile.skills.map((group) => (
+          <div class="rounded-xl border border-line bg-surface p-5">
+            <h3 class="text-sm font-semibold text-ink pb-2.5 border-b border-line">
               {group.domain}
             </h3>
-            <ul class="mt-4 space-y-2.5 text-sm leading-snug text-ink-muted">
+            <ul class="mt-3 space-y-1.5 text-sm text-ink-muted">
               {group.items.map((item) => (
                 <li>{item}</li>
               ))}
@@ -320,123 +526,89 @@ const hasFullContact = Boolean(profile.email && profile.cvPdfPath);
     </div>
   </section>
 
-  <!-- Section 7: Leadership, Language & Credentials -->
-  <section id="credentials" class="border-b border-line bg-surface">
-    <div class="container-dossier py-16 md:py-20">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-line">
-        <h2 class="text-[clamp(1.6rem,2.6vw,2.15rem)] font-bold tracking-[-0.025em] leading-[1.15]">
-          Academic standing and leadership
-        </h2>
-        <p class="text-sm text-ink-muted">Verified qualifications and co-curricular record</p>
-      </div>
-
-      <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-line divide-y sm:divide-y-0 sm:divide-x divide-line">
-        {profile.credentials.map((cred) => (
-          <div class="py-6 sm:px-6 sm:first:pl-0 sm:last:pr-0 lg:px-6">
-            <dt class="text-xs font-medium text-ink-muted">{cred.label}</dt>
-            <dd class="mt-2 font-heading text-2xl font-bold tracking-[-0.02em] text-ink tabular-nums">
-              {cred.value}
-            </dd>
-            <dd class="mt-2 text-sm leading-relaxed text-ink-muted">
-              {cred.detail}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </div>
-  </section>
-
-  <!-- Section 8: Contact & CV Dossier Band -->
+  <!-- 8. Contact -->
   <section id="contact" class="bg-ink text-white">
-    <div class="container-dossier py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+    <div class="container-dossier py-14 md:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
       <div class="lg:col-span-7 min-w-0">
-        <h2 class="text-[clamp(1.85rem,3.4vw,2.75rem)] font-bold tracking-[-0.025em] leading-[1.12] text-white">
-          Open for graduate engineering roles in Malaysia and Singapore
+        <h2 class="text-[clamp(1.75rem,3vw,2.45rem)] font-bold tracking-[-0.025em] leading-[1.14] text-white">
+          Seeking graduate engineering roles from February 2027
         </h2>
-        <p class="mt-4 text-base leading-relaxed text-white/80 max-w-[60ch]">
-          Available from February 2027 across engineering documentation, project controls, reliability, asset integrity, procurement, R&amp;D, and multinational graduate programmes.
+        <p class="mt-3 text-base leading-relaxed text-white/80 max-w-[58ch]">
+          Open to mechanical engineering, project engineering, equipment reliability, field service, and commissioning roles across Malaysia and Singapore.
         </p>
 
-        <div class="mt-8 flex flex-wrap items-center gap-3">
-          {profile.linkedinUrl && (
-            <a
-              href={profile.linkedinUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="inline-flex min-h-[44px] items-center justify-center bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors duration-150"
-            >
-              Connect on LinkedIn
-            </a>
-          )}
-          {profile.email && (
-            <button
-              type="button"
-              id="copy-email-btn"
-              data-email={profile.email}
-              class="inline-flex min-h-[44px] items-center justify-center border border-white/30 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 transition-colors duration-150 cursor-pointer"
-            >
-              Copy email address
-            </button>
-          )}
-          {profile.email && (
-            <a
-              href={`mailto:${profile.email}`}
-              class="inline-flex min-h-[44px] items-center justify-center border border-white/30 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 transition-colors duration-150"
-            >
-              Send email
-            </a>
-          )}
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a
+            href={`mailto:${profile.email}`}
+            class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors duration-150"
+          >
+            Send email
+          </a>
+          <button
+            type="button"
+            id="copy-email-btn"
+            data-email={profile.email}
+            class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/30 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 transition-colors duration-150 cursor-pointer"
+          >
+            Copy email
+          </button>
+          <a
+            href={profile.linkedinUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-white/30 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 transition-colors duration-150"
+          >
+            LinkedIn
+          </a>
           {profile.cvPdfPath && (
             <a
               href={withBase(profile.cvPdfPath)}
               target="_blank"
               rel="noopener noreferrer"
-              class="inline-flex min-h-[44px] items-center justify-center border border-white/30 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 transition-colors duration-150"
+              class="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-white px-5 py-2.5 text-sm font-medium text-ink hover:bg-surface-subtle transition-colors duration-150"
             >
               Download CV (PDF)
             </a>
           )}
-          <a
-            href={profile.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex min-h-[44px] items-center justify-center bg-white px-5 py-2.5 text-sm font-medium text-ink hover:bg-surface-subtle transition-colors duration-150"
-          >
-            GitHub profile
-          </a>
         </div>
 
         <p id="copy-email-status" aria-live="polite" class="mt-3 text-sm text-white/85 min-h-[1.25rem]"></p>
-
-        {!hasFullContact && (
-          <p class="mt-2 text-sm text-white/75 max-w-[56ch]">
-            Direct email and the full CV PDF are shared on request via LinkedIn message while being prepared for public release.
-          </p>
-        )}
       </div>
 
-      <div class="lg:col-span-5 border border-white/20 bg-white/5 p-6 min-w-0">
-        <h3 class="text-base font-semibold text-white pb-3 border-b border-white/15">
-          Portfolio summary
+      <div class="lg:col-span-5 rounded-xl border border-white/15 bg-white/5 p-6 min-w-0">
+        <h3 class="text-sm font-semibold text-white pb-3 border-b border-white/15">
+          Direct details
         </h3>
         <dl class="mt-4 space-y-3 text-sm">
-          <div class="flex justify-between gap-4">
-            <dt class="text-white/70">Candidate</dt>
-            <dd class="text-white font-medium text-right">{profile.fullName}</dd>
+          <div class="flex flex-wrap justify-between gap-2">
+            <dt class="text-white/70">Email</dt>
+            <dd class="text-white font-medium font-mono text-xs">{profile.email}</dd>
           </div>
-          <div class="flex justify-between gap-4">
-            <dt class="text-white/70">Degree</dt>
-            <dd class="text-white font-medium text-right">B.Eng (Hons) Mechanical, UTeM</dd>
+          <div class="flex flex-wrap justify-between gap-2">
+            <dt class="text-white/70">Location</dt>
+            <dd class="text-white font-medium text-right">{profile.location}</dd>
           </div>
-          <div class="flex justify-between gap-4">
-            <dt class="text-white/70">Graduation</dt>
-            <dd class="text-white font-medium text-right tabular-nums">Expected Feb 2027</dd>
-          </div>
-          <div class="flex justify-between gap-4">
-            <dt class="text-white/70">Location preference</dt>
+          <div class="flex flex-wrap justify-between gap-2">
+            <dt class="text-white/70">Target region</dt>
             <dd class="text-white font-medium text-right">{profile.locationBase}</dd>
           </div>
+          <div class="flex flex-wrap justify-between gap-2">
+            <dt class="text-white/70">GitHub</dt>
+            <dd>
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="text-white underline hover:text-blue-200 transition-colors duration-150"
+              >
+                @amirulsyamilikram
+              </a>
+            </dd>
+          </div>
         </dl>
+        <p class="mt-4 pt-3 border-t border-white/15 text-xs text-white/65">
+          Full phone number is included on the downloadable CV PDF. Academic and industrial references are available on request.
+        </p>
       </div>
     </div>
   </section>

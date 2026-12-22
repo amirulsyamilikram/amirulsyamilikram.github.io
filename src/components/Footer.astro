@@ -7,14 +7,15 @@ const year = new Date().getFullYear();
 
 <footer class="border-t border-line bg-surface">
   <div class="container-dossier py-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 text-sm text-ink-muted">
-    <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-4">
-      <span translate="no" class="font-heading font-semibold text-ink">{profile.brandName}</span>
-      <span>{profile.fullName}</span>
+    <div class="flex flex-col sm:flex-row sm:items-center gap-1 sm:gap-3">
+      <span translate="no" class="font-heading font-semibold text-ink">{profile.shortName}</span>
+      <span class="hidden sm:inline text-line-strong">/</span>
+      <span>{profile.location}</span>
     </div>
 
     <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-      <a href={withBase('/#work')} class="hover:text-ink transition-colors duration-150">Projects</a>
-      <a href={withBase('/#experience')} class="hover:text-ink transition-colors duration-150">Experience</a>
+      <a href={withBase('/#projects')} class="hover:text-ink transition-colors duration-150">Projects</a>
+      <a href={withBase('/#blueprints')} class="hover:text-ink transition-colors duration-150">Blueprints</a>
       {profile.linkedinUrl && (
         <a
           href={profile.linkedinUrl}
@@ -26,13 +27,23 @@ const year = new Date().getFullYear();
         </a>
       )}
       <a
-        href={profile.repoUrl}
+        href={profile.githubUrl}
         target="_blank"
         rel="noopener noreferrer"
         class="hover:text-ink transition-colors duration-150"
       >
-        Source on GitHub
+        GitHub
       </a>
+      {profile.cvPdfPath && (
+        <a
+          href={withBase(profile.cvPdfPath)}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-ink transition-colors duration-150"
+        >
+          CV (PDF)
+        </a>
+      )}
       <span class="tabular-nums">&copy; {year}</span>
     </div>
   </div>
