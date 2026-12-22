@@ -88,7 +88,7 @@ export const projects: ProjectCaseStudy[] = [
     period: '2026',
     organization: 'UTeM FTKM (BMKC 4944)',
     location: 'Melaka, Malaysia',
-    role: 'Individual Final Year Project (FYP) researcher',
+    role: 'Individual Researcher',
     summary:
       'Investigated the thermal performance of a single-fan ASUS GTX 1070 using infrared thermography and structured experiments to reduce temperature and power consumption while maintaining measured hashrate.',
     keyResult: '8.6 °C lower GPU core temperature and 21% less power, with no measured reduction in hashrate',
@@ -231,7 +231,7 @@ export const projects: ProjectCaseStudy[] = [
     period: '2025 to 2026',
     organization: 'UTeM FTKM (Group S5S6G2B)',
     location: 'Melaka, Malaysia',
-    role: 'Lead prototype development: mechanical design, fabrication, electronics and testing',
+    role: 'Prototype Developer',
     summary:
       'A low-cost modular wind turbine developed by a four-member team for hands-on education, allowing students to explore rotor blades, yaw mechanisms, power generation and live sensor data.',
     keyResult: 'Working classroom turbine with live sensor screen and RM 82.22 core parts cost',
@@ -262,12 +262,12 @@ export const projects: ProjectCaseStudy[] = [
       'We refined the build through three versions, improving how smoothly it spins, how easy it is to assemble, and how live readings show on a small screen.',
     ],
     methodology: [
-      'Led the hands-on technical development, designing the complete mechanical assembly and producing SolidWorks models and engineering drawings across the prototype iterations.',
+      'Designed the complete mechanical assembly and produced SolidWorks models and engineering drawings across the prototype iterations.',
       'Fabricated, 3D printed and assembled prototype components, including modular PETG blade sections and outer housings.',
       'Tracked core purchases including filament, bearings, mast pipe, and electronics across 14 receipts (RM 82.22 core electromechanical parts list).',
       'Integrated the Arduino controller, wind direction and speed sensors, yaw motor, generator and live display, including electronic wiring and soldering.',
       'Developed and tested Arduino firmware with AI assistance to integrate sensors, control and display functions.',
-      'Conducted prototype testing, troubleshooting and iterative improvements, coordinating with teammates who supported assembly and project completion.',
+      'Conducted prototype testing, troubleshooting and iterative improvements, with support from teammates during assembly and project completion.',
     ],
     outcomes: [
       'Finished a working classroom prototype with a live screen showing wind direction, wind speed, spin speed, and battery voltage.',
