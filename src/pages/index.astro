@@ -1,0 +1,508 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroSchematic from '../components/HeroSchematic.astro';
+import ProjectDiagram from '../components/ProjectDiagram.astro';
+import { profile } from '../data/profile';
+import { getFeaturedProject, projectCategories, projects } from '../data/projects';
+import { withBase } from '../utils/paths';
+
+const featured = getFeaturedProject();
+const hasFullContact = Boolean(profile.email && profile.cvPdfPath);
+---
+
+<BaseLayout
+  title={`${profile.brandName} | Mechanical Engineering Portfolio`}
+  description={profile.heroSummary}
+>
+  <!-- Section 1: Hero Cover -->
+  <section class="border-b border-line bg-paper">
+    <div class="container-dossier py-12 sm:py-16 lg:py-20 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <div class="lg:col-span-7 min-w-0">
+        <h1 class="text-[clamp(2.5rem,5.2vw,4.1rem)] font-bold tracking-[-0.03em] leading-[1.04] text-ink">
+          {profile.shortName}
+        </h1>
+        <p class="mt-3 font-mono text-xs sm:text-sm text-accent tabular-nums">
+          {profile.positioning}
+        </p>
+        <p class="mt-5 text-lg sm:text-xl font-medium leading-snug text-ink max-w-[40ch]">
+          {profile.headline}
+        </p>
+        <p class="mt-4 text-base leading-relaxed text-ink-muted max-w-[60ch]">
+          {profile.heroSummary}
+        </p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href={withBase('/#work')} class="btn-primary">
+            Explore projects
+          </a>
+          {profile.linkedinUrl && (
+            <a
+              href={profile.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-secondary"
+            >
+              LinkedIn profile
+            </a>
+          )}
+          <a
+            href={withBase('/#contact')}
+            class="inline-flex min-h-[44px] items-center px-2 text-sm font-medium text-ink-muted hover:text-accent hover:underline transition-colors duration-150"
+          >
+            Contact &amp; CV
+          </a>
+        </div>
+        <dl class="mt-9 pt-6 border-t border-line grid grid-cols-2 sm:grid-cols-3 gap-6 max-w-2xl">
+          <div>
+            <dt class="text-xs text-ink-muted">Target region</dt>
+            <dd class="mt-1 text-sm font-medium text-ink">{profile.locationBase}</dd>
+          </div>
+          <div>
+            <dt class="text-xs text-ink-muted">Availability</dt>
+            <dd class="mt-1 text-sm font-medium text-ink tabular-nums">{profile.availability}</dd>
+          </div>
+          <div class="col-span-2 sm:col-span-1">
+            <dt class="text-xs text-ink-muted">Focus</dt>
+            <dd class="mt-1 text-sm font-medium text-ink">Documentation, reliability, project controls</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="lg:col-span-5 min-w-0">
+        <HeroSchematic />
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Selected Projects Visual Gallery -->
+  <section id="work" class="border-b border-line bg-surface">
+    <div class="container-dossier py-16 md:py-24">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-8 border-b border-line">
+        <div class="max-w-xl min-w-0">
+          <h2 class="text-[clamp(1.85rem,3.2vw,2.5rem)] font-bold tracking-[-0.025em] leading-[1.12]">
+            Selected projects and placements
+          </h2>
+          <p class="mt-3 text-base text-ink-muted max-w-[54ch]">
+            Visual briefs covering single-fan GPU thermal auditing, industrial R&amp;D, aerospace precision manufacturing, and engineering optimization.
+          </p>
+        </div>
+
+        <div
+          role="group"
+          aria-label="Filter projects by discipline"
+          class="flex flex-wrap sm:flex-nowrap shrink-0 items-center gap-1"
+        >
+          {projectCategories.map((cat, idx) => (
+            <button
+              type="button"
+              data-filter-btn={cat.id}
+              aria-pressed={idx === 0 ? 'true' : 'false'}
+              class="filter-tab whitespace-nowrap"
+            >
+              {cat.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <p id="filter-status" aria-live="polite" class="sr-only">
+        Showing {projects.length} projects.
+      </p>
+
+      <div id="project-list" class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+        {projects.map((project) => (
+          <article
+            data-project-item
+            data-category={project.category}
+            class="group flex flex-col border border-line bg-paper transition-colors duration-200 hover:border-ink"
+          >
+            <a
+              href={withBase(`/projects/${project.slug}/`)}
+              aria-label={`Open ${project.shortTitle} case study`}
+              class="block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent"
+            >
+              <ProjectDiagram type={project.diagramType} variant="thumbnail" />
+            </a>
+
+            <div class="flex flex-1 flex-col p-6">
+              <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-xs">
+                <span class="font-medium text-accent">{project.categoryLabel}</span>
+                <span class="font-mono text-ink-muted tabular-nums">{project.period}</span>
+              </div>
+
+              <h3 class="mt-3 text-xl font-semibold tracking-[-0.02em] leading-snug text-ink">
+                <a
+                  href={withBase(`/projects/${project.slug}/`)}
+                  class="hover:text-accent transition-colors duration-150"
+                >
+                  {project.shortTitle}
+                </a>
+              </h3>
+
+              <p class="mt-1 text-xs font-medium text-ink-muted">
+                {project.organization} | {project.location}
+              </p>
+
+              <p class="mt-3 text-sm leading-relaxed text-ink-muted flex-1">
+                {project.summary}
+              </p>
+
+              <div class="mt-5 pt-4 border-t border-line flex items-center justify-between gap-4">
+                <span class="text-xs text-ink-muted truncate">
+                  {project.specs[0].label}: <span class={project.specs[0].mono ? 'font-mono text-ink tabular-nums' : 'text-ink'}>{project.specs[0].value}</span>
+                </span>
+                <a
+                  href={withBase(`/projects/${project.slug}/`)}
+                  class="shrink-0 text-sm font-medium text-accent hover:text-accent-hover hover:underline transition-colors duration-150"
+                >
+                  View brief
+                </a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Featured Case Study Spotlight -->
+  <section id="featured" class="border-b border-line bg-surface-subtle">
+    <div class="container-dossier py-16 md:py-24">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-line-strong/40">
+        <div class="min-w-0">
+          <h2 class="text-[clamp(1.75rem,3vw,2.45rem)] font-bold tracking-[-0.025em] leading-[1.15] max-w-[26ch]">
+            {featured.shortTitle}
+          </h2>
+          <p class="mt-2 text-sm text-ink-muted">
+            Featured Final Year Project | Supervised by Dr. Muhammad Zulfattah Bin Zakaria
+          </p>
+        </div>
+        <p class="font-mono text-xs text-ink-muted tabular-nums">
+          {featured.specs[0].value} | {featured.period}
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div class="lg:col-span-7 min-w-0">
+          <ProjectDiagram type={featured.diagramType} caption={featured.diagramCaption} />
+        </div>
+
+        <div class="lg:col-span-5 min-w-0 flex flex-col justify-between gap-6">
+          <div>
+            <h3 class="text-lg font-semibold text-ink leading-snug">
+              {featured.title}
+            </h3>
+            <p class="mt-3 text-base leading-relaxed text-ink-muted">
+              {featured.summary}
+            </p>
+            <p class="mt-4 border border-accent/25 bg-accent-soft/60 p-4 text-sm leading-relaxed text-ink">
+              {featured.spotlightNote}
+            </p>
+
+            <dl class="mt-6 border-t border-line divide-y divide-line">
+              {featured.specs.map((spec) => (
+                <div class="py-2.5 flex items-baseline justify-between gap-4 text-sm">
+                  <dt class="text-ink-muted shrink-0">{spec.label}</dt>
+                  <dd class:list={['text-ink text-right font-medium', spec.mono && 'font-mono text-xs tabular-nums']}>
+                    {spec.value}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div>
+            <a href={withBase(`/projects/${featured.slug}/`)} class="btn-primary">
+              Open technical brief
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 4: Target Scope & Value -->
+  <section id="scope" class="border-b border-line bg-paper">
+    <div class="container-dossier py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+      <div class="lg:col-span-4 min-w-0">
+        <h2 class="text-[clamp(1.75rem,3vw,2.35rem)] font-bold tracking-[-0.025em] leading-[1.15]">
+          Where this background fits
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-ink-muted max-w-[42ch]">
+          {profile.targetIntro}
+        </p>
+      </div>
+
+      <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-8 min-w-0">
+        {profile.targetAreas.map((area) => (
+          <div class="border-t-2 border-ink pt-5 flex flex-col">
+            <h3 class="text-lg font-semibold leading-snug text-ink">
+              {area.title}
+            </h3>
+            <p class="mt-3 text-sm leading-relaxed text-ink-muted flex-1">
+              {area.description}
+            </p>
+            <p class="mt-4 pt-3 border-t border-line text-xs text-ink-muted">
+              <span class="font-medium text-ink">Sectors:</span> {area.sectors}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 5: Experience & Academic Ledger -->
+  <section id="experience" class="border-b border-line bg-surface">
+    <div class="container-dossier py-16 md:py-24">
+      <div class="max-w-2xl pb-8 border-b border-line">
+        <h2 class="text-[clamp(1.75rem,3vw,2.4rem)] font-bold tracking-[-0.025em] leading-[1.15]">
+          Experience and education
+        </h2>
+        <p class="mt-3 text-base text-ink-muted">
+          Chronological record of industrial placements, aerospace manufacturing training, and mechanical engineering qualifications across Malaysia and Singapore.
+        </p>
+      </div>
+
+      <ol class="divide-y divide-line border-b border-line">
+        {profile.timeline.map((entry) => (
+          <li class="py-7 md:py-8 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8">
+            <div class="lg:col-span-3 min-w-0">
+              <p class="font-mono text-xs text-ink tabular-nums">{entry.period}</p>
+              <p class="mt-1 text-xs text-ink-muted">
+                {entry.type} | {entry.location}
+              </p>
+            </div>
+
+            <div class="lg:col-span-9 min-w-0">
+              <h3 class="text-lg sm:text-xl font-semibold text-ink leading-snug">
+                {entry.role}
+              </h3>
+              <p class="mt-0.5 text-sm font-medium text-accent">
+                {entry.organization}
+              </p>
+              <ul class="mt-3 space-y-1.5 text-sm leading-relaxed text-ink-muted max-w-[68ch] list-disc pl-5">
+                {entry.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Section 6: Technical Capabilities Matrix -->
+  <section id="capabilities" class="border-b border-line bg-paper">
+    <div class="container-dossier py-16 md:py-24">
+      <div class="max-w-2xl pb-8 border-b border-line">
+        <h2 class="text-[clamp(1.75rem,3vw,2.4rem)] font-bold tracking-[-0.025em] leading-[1.15]">
+          Technical capabilities
+        </h2>
+        <p class="mt-3 text-base text-ink-muted">
+          Core engineering methods, documentation standards, and software tools backed by coursework and industrial placements.
+        </p>
+      </div>
+
+      <div class="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-line bg-surface divide-y sm:divide-y-0 sm:divide-x divide-line">
+        {profile.capabilities.map((group) => (
+          <div class="p-6 flex flex-col border-b lg:border-b-0 border-line last:border-b-0 sm:[&:nth-child(n+3)]:border-t sm:[&:nth-child(n+3)]:border-line lg:[&:nth-child(n+3)]:border-t-0">
+            <h3 class="text-base font-semibold text-ink pb-3 border-b border-line">
+              {group.domain}
+            </h3>
+            <ul class="mt-4 space-y-2.5 text-sm leading-snug text-ink-muted">
+              {group.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 7: Leadership, Language & Credentials -->
+  <section id="credentials" class="border-b border-line bg-surface">
+    <div class="container-dossier py-16 md:py-20">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 border-b border-line">
+        <h2 class="text-[clamp(1.6rem,2.6vw,2.15rem)] font-bold tracking-[-0.025em] leading-[1.15]">
+          Academic standing and leadership
+        </h2>
+        <p class="text-sm text-ink-muted">Verified qualifications and co-curricular record</p>
+      </div>
+
+      <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-b border-line divide-y sm:divide-y-0 sm:divide-x divide-line">
+        {profile.credentials.map((cred) => (
+          <div class="py-6 sm:px-6 sm:first:pl-0 sm:last:pr-0 lg:px-6">
+            <dt class="text-xs font-medium text-ink-muted">{cred.label}</dt>
+            <dd class="mt-2 font-heading text-2xl font-bold tracking-[-0.02em] text-ink tabular-nums">
+              {cred.value}
+            </dd>
+            <dd class="mt-2 text-sm leading-relaxed text-ink-muted">
+              {cred.detail}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Section 8: Contact & CV Dossier Band -->
+  <section id="contact" class="bg-ink text-white">
+    <div class="container-dossier py-16 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-7 min-w-0">
+        <h2 class="text-[clamp(1.85rem,3.4vw,2.75rem)] font-bold tracking-[-0.025em] leading-[1.12] text-white">
+          Open for graduate engineering roles in Malaysia and Singapore
+        </h2>
+        <p class="mt-4 text-base leading-relaxed text-white/80 max-w-[60ch]">
+          Available from February 2027 across engineering documentation, project controls, reliability, asset integrity, procurement, R&amp;D, and multinational graduate programmes.
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          {profile.linkedinUrl && (
+            <a
+              href={profile.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[44px] items-center justify-center bg-accent px-5 py-2.5 text-sm font-medium text-white hover:bg-accent-hover transition-colors duration-150"
+            >
+              Connect on LinkedIn
+            </a>
+          )}
+          {profile.email && (
+            <button
+              type="button"
+              id="copy-email-btn"
+              data-email={profile.email}
+              class="inline-flex min-h-[44px] items-center justify-center border border-white/30 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 transition-colors duration-150 cursor-pointer"
+            >
+              Copy email address
+            </button>
+          )}
+          {profile.email && (
+            <a
+              href={`mailto:${profile.email}`}
+              class="inline-flex min-h-[44px] items-center justify-center border border-white/30 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 transition-colors duration-150"
+            >
+              Send email
+            </a>
+          )}
+          {profile.cvPdfPath && (
+            <a
+              href={withBase(profile.cvPdfPath)}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[44px] items-center justify-center border border-white/30 px-5 py-2.5 text-sm font-medium text-white hover:bg-white/10 transition-colors duration-150"
+            >
+              Download CV (PDF)
+            </a>
+          )}
+          <a
+            href={profile.githubUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center justify-center bg-white px-5 py-2.5 text-sm font-medium text-ink hover:bg-surface-subtle transition-colors duration-150"
+          >
+            GitHub profile
+          </a>
+        </div>
+
+        <p id="copy-email-status" aria-live="polite" class="mt-3 text-sm text-white/85 min-h-[1.25rem]"></p>
+
+        {!hasFullContact && (
+          <p class="mt-2 text-sm text-white/75 max-w-[56ch]">
+            Direct email and the full CV PDF are shared on request via LinkedIn message while being prepared for public release.
+          </p>
+        )}
+      </div>
+
+      <div class="lg:col-span-5 border border-white/20 bg-white/5 p-6 min-w-0">
+        <h3 class="text-base font-semibold text-white pb-3 border-b border-white/15">
+          Portfolio summary
+        </h3>
+        <dl class="mt-4 space-y-3 text-sm">
+          <div class="flex justify-between gap-4">
+            <dt class="text-white/70">Candidate</dt>
+            <dd class="text-white font-medium text-right">{profile.fullName}</dd>
+          </div>
+          <div class="flex justify-between gap-4">
+            <dt class="text-white/70">Degree</dt>
+            <dd class="text-white font-medium text-right">B.Eng (Hons) Mechanical, UTeM</dd>
+          </div>
+          <div class="flex justify-between gap-4">
+            <dt class="text-white/70">Graduation</dt>
+            <dd class="text-white font-medium text-right tabular-nums">Expected Feb 2027</dd>
+          </div>
+          <div class="flex justify-between gap-4">
+            <dt class="text-white/70">Location preference</dt>
+            <dd class="text-white font-medium text-right">{profile.locationBase}</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const buttons = Array.from(document.querySelectorAll('[data-filter-btn]'));
+    const items = Array.from(document.querySelectorAll('[data-project-item]'));
+    const status = document.getElementById('filter-status');
+    const validIds = new Set(buttons.map((b) => b.getAttribute('data-filter-btn')));
+
+    const applyFilter = (categoryId, updateUrl = true) => {
+      const next = validIds.has(categoryId) ? categoryId : 'all';
+      let visibleCount = 0;
+
+      buttons.forEach((btn) => {
+        const active = btn.getAttribute('data-filter-btn') === next;
+        btn.setAttribute('aria-pressed', String(active));
+      });
+
+      items.forEach((item) => {
+        const matches = next === 'all' || item.getAttribute('data-category') === next;
+        item.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+
+      if (status) {
+        status.textContent = `Showing ${visibleCount} ${visibleCount === 1 ? 'project' : 'projects'}.`;
+      }
+
+      if (updateUrl && window.history && window.history.replaceState) {
+        const url = new URL(window.location.href);
+        if (next === 'all') {
+          url.searchParams.delete('focus');
+        } else {
+          url.searchParams.set('focus', next);
+        }
+        window.history.replaceState({}, '', url.toString());
+      }
+    };
+
+    const initialFocus = new URLSearchParams(window.location.search).get('focus');
+    if (initialFocus && validIds.has(initialFocus)) {
+      applyFilter(initialFocus, false);
+    }
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        applyFilter(btn.getAttribute('data-filter-btn') || 'all', true);
+      });
+    });
+
+    const copyBtn = document.getElementById('copy-email-btn');
+    const copyStatus = document.getElementById('copy-email-status');
+    if (copyBtn && copyStatus) {
+      copyBtn.addEventListener('click', async () => {
+        const email = copyBtn.getAttribute('data-email');
+        if (!email) return;
+        try {
+          await navigator.clipboard.writeText(email);
+          copyStatus.textContent = `Copied ${email} to clipboard.`;
+        } catch {
+          copyStatus.textContent = `Email address: ${email}`;
+        }
+      });
+    }
+  })();
+</script>

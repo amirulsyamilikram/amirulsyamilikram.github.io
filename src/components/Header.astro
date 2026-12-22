@@ -1,0 +1,140 @@
+---
+import { profile } from '../data/profile';
+import { withBase } from '../utils/paths';
+
+const navLinks = [
+  { label: 'Projects', href: withBase('/#work') },
+  { label: 'Experience', href: withBase('/#experience') },
+  { label: 'Capabilities', href: withBase('/#capabilities') },
+  { label: 'Contact', href: withBase('/#contact') },
+];
+---
+
+<header class="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-sm">
+  <div class="container-dossier flex h-16 items-center justify-between gap-4">
+    <a
+      href={withBase('/')}
+      translate="no"
+      class="inline-flex min-h-[44px] items-center gap-2.5 font-heading text-base font-semibold tracking-tight text-ink hover:text-accent transition-colors duration-150"
+    >
+      <span
+        aria-hidden="true"
+        class="inline-flex h-7 w-7 shrink-0 items-center justify-center bg-accent font-heading text-sm font-bold text-white"
+      >
+        A
+      </span>
+      <span class="truncate">{profile.brandName}</span>
+    </a>
+
+    <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          class="inline-flex min-h-[44px] items-center px-3.5 text-sm font-medium text-ink-muted hover:text-ink hover:bg-surface-subtle transition-colors duration-150"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-nav-panel"
+      aria-label="Open navigation menu"
+      class="md:hidden inline-flex h-11 w-11 shrink-0 items-center justify-center border border-line text-ink hover:bg-surface-subtle transition-colors duration-150 cursor-pointer"
+    >
+      <svg
+        id="icon-menu-open"
+        aria-hidden="true"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="square"
+      >
+        <line x1="4" y1="7" x2="20" y2="7" />
+        <line x1="4" y1="12" x2="20" y2="12" />
+        <line x1="4" y1="17" x2="20" y2="17" />
+      </svg>
+      <svg
+        id="icon-menu-close"
+        aria-hidden="true"
+        class="hidden"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="square"
+      >
+        <line x1="5" y1="5" x2="19" y2="19" />
+        <line x1="19" y1="5" x2="5" y2="19" />
+      </svg>
+    </button>
+  </div>
+
+  <div
+    id="mobile-nav-panel"
+    hidden
+    class="md:hidden border-t border-line bg-surface"
+  >
+    <nav aria-label="Mobile navigation" class="container-dossier flex flex-col py-2">
+      {navLinks.map((link) => (
+        <a
+          href={link.href}
+          data-mobile-nav-link
+          class="flex min-h-[44px] items-center border-b border-line/70 last:border-b-0 text-base font-medium text-ink hover:text-accent transition-colors duration-150"
+        >
+          {link.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script is:inline>
+  (() => {
+    const toggle = document.getElementById('mobile-menu-toggle');
+    const panel = document.getElementById('mobile-nav-panel');
+    const iconOpen = document.getElementById('icon-menu-open');
+    const iconClose = document.getElementById('icon-menu-close');
+    if (!toggle || !panel || !iconOpen || !iconClose) return;
+
+    const setOpen = (isOpen, restoreFocus = false) => {
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      toggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      panel.hidden = !isOpen;
+      iconOpen.classList.toggle('hidden', isOpen);
+      iconClose.classList.toggle('hidden', !isOpen);
+      if (!isOpen && restoreFocus) {
+        toggle.focus();
+      }
+    };
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      setOpen(!expanded);
+    });
+
+    panel.querySelectorAll('[data-mobile-nav-link]').forEach((link) => {
+      link.addEventListener('click', () => setOpen(false));
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false, true);
+      }
+    });
+
+    window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+      if (e.matches && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+      }
+    });
+  })();
+</script>
