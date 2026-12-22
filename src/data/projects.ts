@@ -81,17 +81,17 @@ export const projects: ProjectCaseStudy[] = [
   {
     slug: 'gpu-thermal-audit',
     category: 'projects',
-    categoryLabel: 'Final Year Project',
-    badge: 'Technical Report PDF',
+    categoryLabel: 'Individual Final Year Project (FYP)',
+    badge: 'Individual Final Year Project (FYP)',
     title: 'Cooling Study on a Single Fan Graphics Card',
     shortTitle: 'Single Fan GPU Cooling Study',
     period: '2026',
     organization: 'UTeM FTKM (BMKC 4944)',
     location: 'Melaka, Malaysia',
-    role: 'Individual researcher',
+    role: 'Individual Final Year Project (FYP) researcher',
     summary:
-      'Tested a single fan ASUS GTX 1070 graphics card with a thermal camera to find a cooler, lower power operating setting that kept full computing speed.',
-    keyResult: '8.6 °C cooler chip and 21% less power with zero slowdown',
+      'Investigated the thermal performance of a single-fan ASUS GTX 1070 using infrared thermography and structured experiments to reduce temperature and power consumption while maintaining measured hashrate.',
+    keyResult: '8.6 °C lower GPU core temperature and 21% less power, with no measured reduction in hashrate',
     heroPhoto: {
       src: '/images/gpu/testbench-setup.jpg',
       alt: 'Open frame graphics card test bench with fixed thermal camera stand and monitoring screen',
@@ -116,7 +116,7 @@ export const projects: ProjectCaseStudy[] = [
     ],
     objective: [
       'A single fan graphics card pulls cooling air through one small channel, so it gets hot and uses extra electricity when running non stop. High voltage makes the chip run hotter than necessary.',
-      'This individual final year project tested one ASUS TURBO GTX 1070 card using a thermal camera and structured experiments. The goal was to lower heat and power draw without slowing down performance.',
+      'This individual final year project tested one ASUS TURBO GTX 1070 card using a thermal camera and structured experiments. The goal was to lower heat and power draw while maintaining hashrate in the tested workload.',
     ],
     methodology: [
       'Set up an open test stand with the thermal camera locked at a fixed distance and logged live chip temperature, power, and speed every second.',
@@ -127,7 +127,7 @@ export const projects: ProjectCaseStudy[] = [
     outcomes: [
       'Lowering the operating voltage from 0.90 V to 0.80 V cooled the main chip by 8.6 °C (67.0 to 58.4 °C).',
       'Thermal camera images behind the main chip dropped by 12.7 °C (76.6 to 63.9 °C), and the hottest spot anywhere on the board dropped by 9.8 °C.',
-      'Power use fell by 34.0 W (21% savings, from 161.8 W down to 127.8 W) with zero loss in computing speed.',
+      'Power use fell by 34.0 W (21% savings, from 161.8 W down to 127.8 W) while the measured hashrate remained 12.45 MH/s in the comparison runs.',
       'At the cooler 0.80 V setting, the warmest spot shifted from behind the main chip to the upper memory and power edge (66.8 to 68.8 °C), which is a useful clue for better cooling pad placement. Full statistical models and plots are included in the 10 page PDF report.',
     ],
     chart: {
@@ -170,12 +170,12 @@ export const projects: ProjectCaseStudy[] = [
           note: '21% less power',
         },
         {
-          label: 'Computing Speed',
+          label: 'Measured Hashrate',
           beforePercent: 100,
           beforeDisplay: '12.45 MH/s',
           afterPercent: 100,
           afterDisplay: '12.45 MH/s',
-          note: 'No slowdown',
+          note: 'Hashrate maintained',
         },
       ],
       footnote: 'Confirmed across three repeat runs (0.58% speed difference and 2.92% temperature difference before room temperature adjustment).',
@@ -196,7 +196,7 @@ export const projects: ProjectCaseStudy[] = [
       {
         src: '/images/gpu/ir-run5-optimal.jpg',
         alt: 'Thermal camera view after tuning showing 63.9 °C behind the main chip',
-        caption: 'After tuning: main chip drops 12.7 °C to 63.9 °C while keeping the exact same speed.',
+        caption: 'After tuning: the measured temperature behind the GPU drops 12.7 °C to 63.9 °C while maintaining hashrate.',
         fit: 'contain',
       },
     ],
@@ -209,7 +209,7 @@ export const projects: ProjectCaseStudy[] = [
         ['Back of Main Chip (Thermal Camera)', '76.6 °C', '63.9 °C', '12.7 °C cooler'],
         ['Hottest Point on Board', '76.6 °C (behind chip)', '66.8 °C (top edge)', '9.8 °C cooler'],
         ['Total Power Used', '161.8 W', '127.8 W', '34.0 W less (21% savings)'],
-        ['Computing Speed', '12.45 MH/s', '12.45 MH/s', 'No slowdown'],
+        ['Measured Hashrate', '12.45 MH/s', '12.45 MH/s', 'Hashrate maintained'],
       ],
     },
     deliverables: [
@@ -231,9 +231,9 @@ export const projects: ProjectCaseStudy[] = [
     period: '2025 to 2026',
     organization: 'UTeM FTKM (Group S5S6G2B)',
     location: 'Melaka, Malaysia',
-    role: '3D CAD, 3D printing, budget tracking, and sensor wiring',
+    role: 'Lead prototype development: mechanical design, fabrication, electronics and testing',
     summary:
-      'Low cost, take apart wind turbine built with a four student team so classroom learners can inspect the blades, steering gears, and live speed screen hands on.',
+      'A low-cost modular wind turbine developed by a four-member team for hands-on education, allowing students to explore rotor blades, yaw mechanisms, power generation and live sensor data.',
     keyResult: 'Working classroom turbine with live sensor screen and RM 82.22 core parts cost',
     heroPhoto: {
       src: '/images/learngen/prototype-lab.jpg',
@@ -262,10 +262,12 @@ export const projects: ProjectCaseStudy[] = [
       'We refined the build through three versions, improving how smoothly it spins, how easy it is to assemble, and how live readings show on a small screen.',
     ],
     methodology: [
-      'Designed and updated the 3D SolidWorks models and assembly drawings across all three versions under supervisor Ts. Dr. Nurul Hanim Binti Razak.',
-      '3D printed snap together blade pieces and outer housings in PETG plastic so damaged parts can be swapped cheaply during demos.',
+      'Led the hands-on technical development, designing the complete mechanical assembly and producing SolidWorks models and engineering drawings across the prototype iterations.',
+      'Fabricated, 3D printed and assembled prototype components, including modular PETG blade sections and outer housings.',
       'Tracked core purchases including filament, bearings, mast pipe, and electronics across 14 receipts (RM 82.22 core electromechanical parts list).',
-      'Wired the Arduino controller, wind direction sensor, wind speed sensor, steering motor, generator, and a small screen that shows live readings.',
+      'Integrated the Arduino controller, wind direction and speed sensors, yaw motor, generator and live display, including electronic wiring and soldering.',
+      'Developed and tested Arduino firmware with AI assistance to integrate sensors, control and display functions.',
+      'Conducted prototype testing, troubleshooting and iterative improvements, coordinating with teammates who supported assembly and project completion.',
     ],
     outcomes: [
       'Finished a working classroom prototype with a live screen showing wind direction, wind speed, spin speed, and battery voltage.',

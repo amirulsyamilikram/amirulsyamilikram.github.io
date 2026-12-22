@@ -47,11 +47,9 @@ export interface Profile {
   fullName: string;
   shortName: string;
   roleLineTop: string;
-  roleLineSub: string;
   headline: string;
   heroSummary: string;
   location: string;
-  locationBase: string;
   availability: string;
   email: string;
   linkedinUrl: string;
@@ -83,13 +81,11 @@ export const profile: Profile = {
   brandName: 'Amirul Syamil',
   fullName: 'Amirul Syamil Ikram Bin Adnan',
   shortName: 'Amirul Syamil Ikram',
-  roleLineTop: 'Final Year Mechanical Engineering Student, UTeM',
-  roleLineSub: 'Second Lieutenant (Wataniah)',
+  roleLineTop: 'Mechanical Engineering Student at UTeM',
   headline: 'Aerospace manufacturing, R&D engineering, and practical mechanical design.',
   heroSummary:
-    'I study Mechanical Engineering at Universiti Teknikal Malaysia Melaka and bring 16 months of precision aerospace CNC manufacturing experience in Singapore and Penang, plus a 10 week R&D internship at PCA Group. I am open to graduate roles in mechanical, project, reliability, field service, and commissioning engineering from February 2027.',
+    'I am a final-year Mechanical Engineering student at UTeM with 16 months of aerospace manufacturing experience and a 10-week R&D internship. I am seeking graduate opportunities in mechanical engineering, project engineering, equipment reliability, field service and commissioning from February 2027.',
   location: 'Bukit Mertajam, Penang, Malaysia',
-  locationBase: 'Malaysia and Singapore',
   availability: 'February 2027',
   email: 'amirulsyamilikram@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/amirulsyamilikram/',
@@ -110,9 +106,9 @@ export const profile: Profile = {
     { label: 'Available from', value: 'February 2027' },
   ],
   aboutParagraphs: [
-    'My background combines mechanical engineering studies at UTeM with hands on aerospace manufacturing at SAM Group and an R&D internship at PCA Group. On the shop floor, I worked with CNC machining centres, fixture setup, dial indicator alignment, and dimensional inspection.',
-    'Outside coursework, I enjoy turning ideas into working prototypes backed by clear technical reports. Recent projects include the LearnGen modular wind turbine for classroom education and an individual infrared thermal study on a single fan GPU under continuous load.',
-    'Three years in the Reserve Officer Training Unit (PALAPES DARAT) strengthened my leadership, discipline, and ability to stay calm under pressure. I am seeking graduate roles where practical fieldwork, clear documentation, and teamwork all matter.',
+    'My experience spans precision aerospace machining, engineering design, quality inspection and prototype development. During my time at SAM Group and PCA Group, I gained practical experience in CNC machining, fixture setup, dimensional inspection, CAD modelling and technical documentation.',
+    'I enjoy building and testing functional prototypes, combining mechanical design with fabrication, electronics and programming. My recent projects include the LearnGen wind turbine and an individual experimental study of GPU thermal performance.',
+    'I am particularly interested in engineering roles that involve hands-on problem-solving, technical analysis and practical fieldwork.',
   ],
   focusAreas: [
     {
@@ -240,7 +236,7 @@ export const profile: Profile = {
     period: 'Oct 2023 to Sep 2026',
     commissioningDate: '12 September 2026',
     summary:
-      'Completed three years of structured reserve officer training alongside full time mechanical engineering studies, culminating in Royal Commissioning at the 44th PALAPES Ceremony. Earlier service included Askar Wataniah (509 Regiment) during diploma studies.',
+      'Completed three years of structured reserve officer training alongside full-time mechanical engineering studies, culminating in Royal Commissioning at the 44th PALAPES Ceremony.',
     bullets: [
       'Commissioned as Second Lieutenant (Leftenan Muda) on 12 September 2026 during the 44th Public University PALAPES Royal Commissioning Ceremony.',
       'Strengthened team coordination, discipline, resilience, and practical decision making under tight schedules.',
