@@ -1,6 +1,6 @@
 import type { PhotoAsset } from './profile';
 
-export type ProjectCategory = 'design-opensource' | 'thermal-analysis' | 'industrial';
+export type ProjectCategory = 'projects' | 'industrial';
 
 export interface SpecEntry {
   label: string;
@@ -8,7 +8,7 @@ export interface SpecEntry {
   mono?: boolean;
 }
 
-export interface BlueprintDoc {
+export interface ReportDoc {
   id: string;
   title: string;
   subtitle: string;
@@ -17,6 +17,25 @@ export interface BlueprintDoc {
   format: string;
   pages: string;
   summary: string;
+}
+
+export interface ChartBar {
+  label: string;
+  beforePercent?: number;
+  beforeDisplay?: string;
+  afterPercent: number;
+  afterDisplay: string;
+  note?: string;
+}
+
+export interface SimpleChartConfig {
+  heading: string;
+  subtitle: string;
+  mode: 'comparison' | 'single';
+  beforeLabel?: string;
+  afterLabel?: string;
+  bars: ChartBar[];
+  footnote?: string;
 }
 
 export interface DataTableConfig {
@@ -30,8 +49,6 @@ export interface ProjectCaseStudy {
   slug: string;
   category: ProjectCategory;
   categoryLabel: string;
-  featured?: boolean;
-  isOpenSource?: boolean;
   badge?: string;
   title: string;
   shortTitle: string;
@@ -40,12 +57,14 @@ export interface ProjectCaseStudy {
   location: string;
   role: string;
   summary: string;
+  keyResult: string;
   heroPhoto: PhotoAsset;
-  blueprint?: BlueprintDoc;
+  report?: ReportDoc;
   specs: SpecEntry[];
   objective: string[];
   methodology: string[];
   outcomes: string[];
+  chart?: SimpleChartConfig;
   gallery: PhotoAsset[];
   table?: DataTableConfig;
   deliverables: string[];
@@ -54,593 +73,656 @@ export interface ProjectCaseStudy {
 
 export const projectCategories: { id: 'all' | ProjectCategory; label: string }[] = [
   { id: 'all', label: 'All projects' },
-  { id: 'design-opensource', label: 'Design & Open-Source' },
-  { id: 'thermal-analysis', label: 'Thermal & Analysis' },
+  { id: 'projects', label: 'Engineering Projects' },
   { id: 'industrial', label: 'Industrial Experience' },
 ];
 
 export const projects: ProjectCaseStudy[] = [
   {
-    slug: 'learngen-wind-turbine',
-    category: 'design-opensource',
-    categoryLabel: 'Design & Open-Source',
-    featured: true,
-    isOpenSource: true,
-    badge: 'Open-Source Blueprint',
-    title: 'LearnGen Educational Wind Turbine Prototype',
-    shortTitle: 'LearnGen Wind Turbine',
-    period: '2025 to 2026 (IDP1 & IDP2)',
-    organization: 'UTeM FTKM (Group S5S6G2)',
-    location: 'Melaka, Malaysia',
-    role: 'Team member (CAD, 3D printing, BOM, sensors)',
-    summary:
-      'Modular 3-blade horizontal-axis wind turbine built for STEM classroom demonstrations, featuring NACA 4412 PETG blades, motorized servo yaw drive, brushless generator, and live Arduino OLED telemetry.',
-    heroPhoto: {
-      src: '/images/learngen/prototype-lab.jpg',
-      alt: 'Assembled LearnGen V4 modular wind turbine prototype standing inside the UTeM lab',
-      caption: 'Assembled LearnGen V4 prototype in the UTeM Applied Mechanics Laboratory.',
-      aspect: '4/3',
-      position: 'center 25%',
-    },
-    blueprint: {
-      id: 'learngen-pdf',
-      title: 'LearnGen Wind Turbine Blueprint',
-      subtitle: 'Open-Source Hardware Documentation (CC BY 4.0)',
-      pdfPath: '/docs/learngen-wind-turbine-blueprint.pdf',
-      badge: 'Open-Source CC BY 4.0',
-      format: 'PDF Blueprint',
-      pages: '2 pages',
-      summary: 'Design evolution (V2 to V4), labeled prototype photos, cutaway CAD, and verified 14-item RM 82.22 core electromechanical BOM.',
-    },
-    specs: [
-      { label: 'Course code', value: 'BMKK 4913', mono: true },
-      { label: 'Airfoil profile', value: 'NACA 4412 (3-blade)', mono: true },
-      { label: 'Core COTS BOM', value: 'RM 82.22', mono: true },
-      { label: 'License', value: 'CC BY 4.0 (docs)' },
-    ],
-    objective: [
-      'Educational wind turbine kits often come as sealed units where students cannot inspect the drivetrain, wiring, or blade geometry. Our four-student UTeM team (Amirul Syamil Ikram, Abdul Rahman, Faizwan Alif, and Muhammad Afiq) designed LearnGen as a modular, repairable prototype for hands-on learning.',
-      'Across three iterations (V2 virtual planetary gearbox, V3 1:3 spur gear bench test, and V4 final physical build), we kept the hardware accessible using 3D-printed PETG parts, off-the-shelf bearings, stainless steel mast tubing, and quick-release wire terminals.',
-    ],
-    methodology: [
-      'Maintained the V2, V3, and V4 SolidWorks master assemblies, modular blade joints, and Flow Simulation files (supervised by Ts. Dr. Nurul Hanim Binti Razak).',
-      'Fabricated interlocking three-segment NACA 4412 PETG rotor blades, nacelle shells, yaw spur gears, and 3-cup anemometer parts via FDM 3D printing and slicing.',
-      'Consolidated electromechanical, filament, sensor, bearing, and fastener procurement under a single traceable BOM spreadsheet (RM 82.22 core electromechanical list; RM 152.22 including 2 rolls of PETG; roughly RM 558 cumulative multi-iteration prototype spend under the RM 700 PDS budget target).',
-      'Integrated Arduino Uno sensing with an AS5600 12-bit magnetic encoder, A3144 Hall-effect sensors, MG996R metal-gear yaw servo, 0.96-inch OLED display, and dual-18650 power regulation.',
-    ],
-    outcomes: [
-      'Delivered a working, modular physical V4 prototype demonstrated in the UTeM Applied Mechanics Laboratory with live OLED telemetry showing wind direction, lock state, wind speed, rotor RPM, and battery voltage.',
-      'Upgraded drivetrain reliability from high-friction 3D-printed planetary gears to a direct-coupled Nidec brushless generator (SIC-37CVL-F140-5) with motorized MG996R yaw control.',
-      'Published an open-source PDF hardware blueprint summarizing CAD architecture, photos, verified BOM, and honest test-scope caveats so other students can learn from or adapt the build.',
-    ],
-    gallery: [
-      {
-        src: '/images/learngen/cad-cutaway.jpg',
-        alt: 'Annotated SolidWorks V2 cutaway showing hub, planetary gear, BLDC motor, and tachometer',
-        caption: 'SolidWorks V2 longitudinal cutaway labelling the hub, planetary gear train, BLDC generator, wind vane, and tachometer.',
-        aspect: '4/3',
-        fit: 'contain',
-      },
-      {
-        src: '/images/learngen/oled-telemetry.jpg',
-        alt: 'Live 0.96 inch OLED display showing wind direction, speed, RPM, and battery voltage',
-        caption: 'Live 0.96 in OLED display reading AS5600 wind-vane direction, wind speed, RPM, and battery voltage next to the 3-cup anemometer.',
-        aspect: '3/4',
-      },
-      {
-        src: '/images/learngen/modular-blade-parts.jpg',
-        alt: '3D-printed interlocking PETG NACA 4412 blade segments and rotor hub',
-        caption: 'Three interlocking PETG blade segments (NACA 4412), central hub, nose cone, and fasteners.',
-        aspect: '16/10',
-      },
-      {
-        src: '/images/learngen/nacelle-interior.jpg',
-        alt: 'Inside the 3D-printed nacelle showing spur gears, servo, and terminal block',
-        caption: 'Nacelle interior showing the meshing yaw spur gears, MG996R servo, and labelled push-fit terminals.',
-        aspect: '4/3',
-      },
-      {
-        src: '/images/learngen/nacelle-subassemblies.jpg',
-        alt: 'Flat-lay of 3D-printed nacelle, cup anemometer, wind vane, and spring brackets',
-        caption: '3D-printed subassemblies: nacelle shell, cup anemometer, wind vane fin, and compliant spring brackets.',
-        aspect: '16/10',
-      },
-      {
-        src: '/images/learngen/nacelle-mast.jpg',
-        alt: 'Assembled LearnGen nacelle mounted on red mast collar with rear anemometer and vane',
-        caption: 'Assembled nacelle on its threaded mast collar with rear cup anemometer and wind-vane sensor module.',
-        aspect: '4/3',
-      },
-    ],
-    table: {
-      heading: 'Verified Core Electromechanical BOM (RM 82.22)',
-      caption: 'Transcribed directly from LearnGen_BOM_FINAL.xlsx (V4 upgrades such as Nidec BLDC, OLED, AS5600, and MG996R are documented separately in the PDF blueprint).',
-      columns: ['ID', 'Component', 'Qty', 'Total (RM)'],
-      rows: [
-        ['E01', 'NEMA 17 Stepper Motor (17HS4401) bench generator', '1', '31.99'],
-        ['E02', 'Diode 1N4007', '2', '1.98'],
-        ['E03 / E04', 'Electrolytic Capacitors (1000 uF & 330 uF, 35 V)', '2 each', '2.20'],
-        ['M01 / M02', 'Miniature Bearings MR63 (4x) & MR128 (1x)', '5', '9.20'],
-        ['M03', 'Deep-Groove Ball Bearing 6006 ZZ', '2', '8.40'],
-        ['M04', 'Stainless Steel Rod (1.8 x 500 mm)', '1', '7.59'],
-        ['E05', 'Copper Hookup Wire', '3', '5.07'],
-        ['E06 / E09', '5 V Step-Up Module & MT3608 Boost Converter', '1 each', '6.39'],
-        ['E07 / M05', 'A3144 Hall-Effect Sensors (2x) & Neodymium Magnets (4x)', '6', '4.80'],
-        ['E08', 'Bridge Rectifier KBP310 (3 A, 1000 V)', '2', '4.60'],
-      ],
-    },
-    deliverables: [
-      'Open-source CC BY 4.0 PDF Hardware Blueprint',
-      'SolidWorks V2 to V4 CAD assemblies and cutaways',
-      'Physical V4 modular prototype with live OLED telemetry',
-      'Verified core BOM spreadsheet and purchase receipts',
-    ],
-    scopeNote:
-      'Electrical figures in the IDP2 report (about 5 V, 0.2 to 0.4 A, 1.0 to 2.0 W at roughly 200 RPM) came from manual bench rotation, not calibrated wind-tunnel testing. PDS power targets are design goals only and are not claimed as measured turbine output.',
-  },
-  {
     slug: 'gpu-thermal-audit',
-    category: 'thermal-analysis',
-    categoryLabel: 'Thermal & Analysis',
-    badge: 'FYP Technical Brief',
-    title: 'Thermal Audit of Single-Fanned GPU under Continuous Load',
-    shortTitle: 'Single-Fan GPU Thermal Audit',
-    period: '2026 (BMKC 4944, FYP)',
-    organization: 'UTeM FTKM',
+    category: 'projects',
+    categoryLabel: 'Final Year Project',
+    badge: 'Technical Report PDF',
+    title: 'Cooling Study on a Single Fan Graphics Card',
+    shortTitle: 'Single Fan GPU Cooling Study',
+    period: '2026',
+    organization: 'UTeM FTKM (BMKC 4944)',
     location: 'Melaka, Malaysia',
-    role: 'Individual undergraduate researcher',
+    role: 'Individual researcher',
     summary:
-      'Experimental infrared thermography and Design-Expert 13 RSM audit of a single-fanned ASUS TURBO-GTX1070-8G under continuous 100% load, achieving -8.6 C core cooling and -21% power with zero hashrate loss.',
+      'Tested a single fan ASUS GTX 1070 graphics card with a thermal camera to find a cooler, lower power operating setting that kept full computing speed.',
+    keyResult: '8.6 °C cooler chip and 21% less power with zero slowdown',
     heroPhoto: {
       src: '/images/gpu/testbench-setup.jpg',
-      alt: 'Open-frame GPU thermal audit bench with live IR tablet and telemetry monitor',
-      caption: 'Instrumented test bench for the solo ASUS TURBO-GTX1070-8G with fixed IR camera stand and live telemetry.',
-      aspect: '16/10',
+      alt: 'Open frame graphics card test bench with fixed thermal camera stand and monitoring screen',
+      caption: 'Test bench built for the single fan ASUS GTX 1070 with a fixed thermal camera stand and live data logging.',
+      fit: 'contain',
     },
-    blueprint: {
-      id: 'gpu-pdf',
-      title: 'GPU Thermal Audit Technical Brief',
-      subtitle: 'Experimental Protocol, 13-Run IR Matrix & ANOVA Summary',
-      pdfPath: '/docs/gpu-thermal-audit-brief.pdf',
-      badge: 'Technical Brief',
-      format: 'PDF Brief',
-      pages: '2 pages',
-      summary: 'Complete methodology, Run 4 vs Run 5 IR thermography comparison, 13-run CCD collage, ANOVA model verification, and hotspot migration finding.',
+    report: {
+      id: 'gpu-report',
+      title: 'Single Fan GPU Thermal Audit Report',
+      subtitle: 'Formal University Style Technical Report (BMKC 4944)',
+      pdfPath: '/docs/gpu-thermal-audit-report.pdf',
+      badge: 'Final Year Project',
+      format: 'Technical Report',
+      pages: '10 pages',
+      summary: 'Full test setup, 13 run experimental dataset, statistical tables, screening charts, contour plots, repeat checks, and complete thermal camera gallery.',
     },
     specs: [
       { label: 'Course code', value: 'BMKC 4944', mono: true },
-      { label: 'Hardware unit', value: 'ASUS TURBO-GTX1070-8G', mono: true },
-      { label: 'Core temp drop', value: '-8.6 C (67.0 to 58.4 C)', mono: true },
-      { label: 'Board power drop', value: '-34.0 W (-21.0%)', mono: true },
+      { label: 'Hardware tested', value: 'ASUS GTX 1070 (8 GB)', mono: true },
+      { label: 'Chip temp drop', value: '8.6 °C cooler', mono: true },
+      { label: 'Power saved', value: '34.0 W less (21%)', mono: true },
     ],
     objective: [
-      'Single-fanned radial-blower graphics cards draw cooling air across a compact enclosed shroud and rely on a single exhaust path, making them sensitive to sustained thermal load and voltage-induced heat.',
-      'This strictly individual Final Year Project (supervised by Dr. Muhammad Zulfattah Bin Zakaria) applies Response Surface Methodology (RSM) and rear-PCB infrared thermography exclusively to the ASUS TURBO-GTX1070-8G to reduce steady-state operating temperature and power draw without sacrificing compute throughput.',
+      'A single fan graphics card pulls cooling air through one small channel, so it gets hot and uses extra electricity when running non stop. High voltage makes the chip run hotter than necessary.',
+      'This individual final year project tested one ASUS TURBO GTX 1070 card using a thermal camera and structured experiments. The goal was to lower heat and power draw without slowing down performance.',
     ],
     methodology: [
-      'Ran an 8-point Phase 1 feasibility screen and 15-minute transient step-response test to verify VBIOS power limits (170.0 W max) and establish an 8-minute steady-state run protocol (IR capture at t = 7:30 min).',
-      'Executed a randomized 13-run face-centered Central Composite Design (CCD) in Stat-Ease Design-Expert 13 across core voltage (0.800, 0.850, 0.900 V) and locked core frequency (1506, 1595, 1683 MHz) at 100% fan duty (~4200 RPM) under fixed KAWPOW DAG #620 load.',
-      'Captured perpendicular rear-PCB Ironbow thermograms (emissivity 0.95, 6-spot audit following ISO 18434-1 and ASTM E1934 guidance) alongside 1-second GPU-Z CSV telemetry.',
-      'Validated the numerical desirability optimum (0.800 V, 1506 MHz, D = 0.993) with three independent confirmation runs.',
+      'Set up an open test stand with the thermal camera locked at a fixed distance and logged live chip temperature, power, and speed every second.',
+      'First checked safe power limits and waited until the card heated up to a steady level before recording every test result.',
+      'Tested 13 planned combinations of voltage (0.80 to 0.90 V) and speed (1506 to 1683 MHz) with the cooling fan running at full speed.',
+      'Repeated the best setting three more times on separate runs to confirm the results were reliable.',
     ],
     outcomes: [
-      'Core temperature linear model achieved F = 78.55, p < 0.0001, R-squared = 0.9402 (Adjusted 0.9282, Predicted 0.9070), identifying core voltage as the dominant thermal driver (F = 154.65) while core frequency was non-significant (p = 0.1487).',
-      'Optimal point (Run 5) vs peak load (Run 4): GPU core temperature dropped -8.6 C (67.02 to 58.43 C), IR peak rear PCB dropped -9.8 C (76.6 to 66.8 C), die-backside IR dropped -12.7 C (76.6 to 63.9 C), and power dropped -34.0 W (-21.0%) with 0% hashrate loss (constant mean 12.45 MH/s).',
-      'Discovered spatial hotspot migration across 6 of 6 runs at 0.800 V: the hottest rear-PCB region moved from behind the GP104 die to the top GDDR5/VRM PCB edge (66.8 to 68.8 C), proving the diagnostic value of full-field IR imaging.',
-      'Confirmation validation passed within tolerance: hashrate error -0.58% (within 95% PI) and core temperature error +2.92% (ambient-normalized delta-T improved by 0.63 C).',
+      'Lowering the operating voltage from 0.90 V to 0.80 V cooled the main chip by 8.6 °C (67.0 to 58.4 °C).',
+      'Thermal camera images behind the main chip dropped by 12.7 °C (76.6 to 63.9 °C), and the hottest spot anywhere on the board dropped by 9.8 °C.',
+      'Power use fell by 34.0 W (21% savings, from 161.8 W down to 127.8 W) with zero loss in computing speed.',
+      'At the cooler 0.80 V setting, the warmest spot shifted from behind the main chip to the upper memory and power edge (66.8 to 68.8 °C), which is a useful clue for better cooling pad placement. Full statistical models and plots are included in the 10 page PDF report.',
     ],
+    chart: {
+      heading: 'Before vs After: Simple Results Comparison',
+      subtitle: 'Average readings over two steady minutes at the highest tested setting compared with the best tuned setting.',
+      mode: 'comparison',
+      beforeLabel: 'High Power Setting (0.90 V)',
+      afterLabel: 'Best Tuned Setting (0.80 V)',
+      bars: [
+        {
+          label: 'GPU Core Temperature',
+          beforePercent: 100,
+          beforeDisplay: '67.0 °C',
+          afterPercent: 87,
+          afterDisplay: '58.4 °C',
+          note: '8.6 °C cooler',
+        },
+        {
+          label: 'Back of Main Chip (Thermal Camera)',
+          beforePercent: 100,
+          beforeDisplay: '76.6 °C',
+          afterPercent: 83,
+          afterDisplay: '63.9 °C',
+          note: '12.7 °C cooler',
+        },
+        {
+          label: 'Hottest Point on Board',
+          beforePercent: 100,
+          beforeDisplay: '76.6 °C',
+          afterPercent: 87,
+          afterDisplay: '66.8 °C',
+          note: '9.8 °C cooler',
+        },
+        {
+          label: 'Total Power Used',
+          beforePercent: 100,
+          beforeDisplay: '161.8 W',
+          afterPercent: 79,
+          afterDisplay: '127.8 W',
+          note: '21% less power',
+        },
+        {
+          label: 'Computing Speed',
+          beforePercent: 100,
+          beforeDisplay: '12.45 MH/s',
+          afterPercent: 100,
+          afterDisplay: '12.45 MH/s',
+          note: 'No slowdown',
+        },
+      ],
+      footnote: 'Confirmed across three repeat runs (0.58% speed difference and 2.92% temperature difference before room temperature adjustment).',
+    },
     gallery: [
       {
-        src: '/images/gpu/ir-13runs-collage.jpg',
-        alt: 'Complete 13-run CCD rear-PCB infrared thermography matrix of ASUS TURBO-GTX1070-8G',
-        caption: 'Complete 13-run CCD infrared thermography matrix (Ironbow, emissivity 0.95, 100% blower speed).',
-        aspect: '16/9',
+        src: '/images/gpu/teardown-pcb.jpg',
+        alt: 'Opened graphics card showing the main circuit board and single blower fan',
+        caption: 'Opened graphics card showing the main circuit board and single blower fan before testing.',
+        fit: 'contain',
       },
       {
         src: '/images/gpu/ir-run4-peak.jpg',
-        alt: 'Run 4 peak load thermogram at 0.900 V and 1683 MHz showing 76.6 C hotspot',
-        caption: 'Peak Load (Run 4: 0.900 V, 1683 MHz, 161.8 W): 76.6 C hotspot directly behind GP104 die.',
-        aspect: '16/10',
+        alt: 'Thermal camera view before tuning showing a 76.6 °C hot spot behind the main chip',
+        caption: 'Before tuning: thermal camera shows a 76.6 °C hot spot behind the main chip at high power.',
+        fit: 'contain',
       },
       {
         src: '/images/gpu/ir-run5-optimal.jpg',
-        alt: 'Run 5 optimal thermogram at 0.800 V and 1506 MHz showing hotspot migration',
-        caption: 'Optimal Point (Run 5: 0.800 V, 1506 MHz, 127.8 W): die drops to 63.9 C; hotspot moves to top edge at 66.8 C.',
-        aspect: '16/10',
+        alt: 'Thermal camera view after tuning showing 63.9 °C behind the main chip',
+        caption: 'After tuning: main chip drops 12.7 °C to 63.9 °C while keeping the exact same speed.',
+        fit: 'contain',
       },
+    ],
+    table: {
+      heading: 'Quick Summary Table',
+      caption: 'All 13 test combinations, statistical regression data, and full thermal photos appear inside the 10 page PDF report.',
+      columns: ['What Was Measured', 'High Power Setting', 'Best Tuned Setting', 'Improvement'],
+      rows: [
+        ['GPU Core Temperature', '67.02 °C', '58.43 °C', '8.6 °C cooler'],
+        ['Back of Main Chip (Thermal Camera)', '76.6 °C', '63.9 °C', '12.7 °C cooler'],
+        ['Hottest Point on Board', '76.6 °C (behind chip)', '66.8 °C (top edge)', '9.8 °C cooler'],
+        ['Total Power Used', '161.8 W', '127.8 W', '34.0 W less (21% savings)'],
+        ['Computing Speed', '12.45 MH/s', '12.45 MH/s', 'No slowdown'],
+      ],
+    },
+    deliverables: [
+      '10 page formal technical report PDF',
+      'Simple test bench and thermal camera photos',
+      'Complete 13 run experimental data archive',
+      'Repeat confirmation checks',
+    ],
+    scopeNote:
+      'Individual study conducted strictly on one single fan ASUS TURBO GTX 1070 graphics card. No other graphics cards are compared.',
+  },
+  {
+    slug: 'learngen-wind-turbine',
+    category: 'projects',
+    categoryLabel: 'Integrated Design Project',
+    badge: 'Technical Report PDF',
+    title: 'LearnGen Classroom Wind Turbine Prototype',
+    shortTitle: 'LearnGen Wind Turbine',
+    period: '2025 to 2026',
+    organization: 'UTeM FTKM (Group S5S6G2B)',
+    location: 'Melaka, Malaysia',
+    role: '3D CAD, 3D printing, budget tracking, and sensor wiring',
+    summary:
+      'Low cost, take apart wind turbine built with a four student team so classroom learners can inspect the blades, steering gears, and live speed screen hands on.',
+    keyResult: 'Working classroom turbine with live sensor screen and RM 82.22 core parts cost',
+    heroPhoto: {
+      src: '/images/learngen/prototype-lab.jpg',
+      alt: 'Assembled LearnGen wind turbine prototype standing inside the UTeM laboratory',
+      caption: 'Completed LearnGen wind turbine prototype standing inside the UTeM laboratory.',
+      fit: 'contain',
+    },
+    report: {
+      id: 'learngen-report',
+      title: 'LearnGen Wind Turbine Technical Report',
+      subtitle: 'Formal Project Report with Drawings, Parts List, and Test Results',
+      pdfPath: '/docs/learngen-wind-turbine-report.pdf',
+      badge: 'Team Prototype',
+      format: 'Technical Report',
+      pages: '11 pages',
+      summary: 'Design options compared, safety risk review, airflow and stress analysis, full SolidWorks drawings, version upgrades, complete parts list, and honest blower test findings.',
+    },
+    specs: [
+      { label: 'Course code', value: 'BMKK 4913', mono: true },
+      { label: 'Blade shape', value: 'NACA 4412 (3 blade)', mono: true },
+      { label: 'Core parts cost', value: 'RM 82.22', mono: true },
+      { label: 'Team size', value: '4 students' },
+    ],
+    objective: [
+      'Small commercial wind turbines are expensive and sealed shut, so students cannot open them to see how they work. Our four student team built LearnGen under a RM 700 target so teachers can take apart the blades, gears, and electronics safely in class.',
+      'We refined the build through three versions, improving how smoothly it spins, how easy it is to assemble, and how live readings show on a small screen.',
+    ],
+    methodology: [
+      'Designed and updated the 3D SolidWorks models and assembly drawings across all three versions under supervisor Ts. Dr. Nurul Hanim Binti Razak.',
+      '3D printed snap together blade pieces and outer housings in PETG plastic so damaged parts can be swapped cheaply during demos.',
+      'Tracked core purchases including filament, bearings, mast pipe, and electronics across 14 receipts (RM 82.22 core electromechanical parts list).',
+      'Wired the Arduino controller, wind direction sensor, wind speed sensor, steering motor, generator, and a small screen that shows live readings.',
+    ],
+    outcomes: [
+      'Finished a working classroom prototype with a live screen showing wind direction, wind speed, spin speed, and battery voltage.',
+      'In laboratory blower tests, fiberglass blades produced 3.05 W while 3D printed PETG blades produced 2.02 W, showing why composite blades catch more power while printed blades are cheaper to swap.',
+      'Recorded an honest safety finding: the hollow bolt hole at the fiberglass blade root showed a low strength margin (safety factor 0.44) at strong 14.14 m/s blower speed, so future versions should reinforce that root joint. Full drawings and engineering calculations sit in the 11 page PDF report.',
+    ],
+    chart: {
+      heading: 'Simple Blower Test Results',
+      subtitle: 'Measured mechanical output across the three setups tested with a lab blower and load cell.',
+      mode: 'single',
+      bars: [
+        {
+          label: 'Fiberglass Blades (108 RPM)',
+          afterPercent: 100,
+          afterDisplay: '3.05 W',
+          note: '51% more output than printed blades',
+        },
+        {
+          label: '3D Printed PETG Blades (75 RPM)',
+          afterPercent: 66,
+          afterDisplay: '2.02 W',
+          note: 'Easy to print and swap in class',
+        },
+        {
+          label: '3 Cup Wind Sensor (282 RPM)',
+          afterPercent: 46,
+          afterDisplay: '1.41 W',
+          note: 'Measures live wind speed',
+        },
+      ],
+      footnote: 'Measured with a laboratory blower rather than a calibrated wind tunnel.',
+    },
+    gallery: [
       {
-        src: '/images/gpu/teardown-pcb.jpg',
-        alt: 'Disassembled solo ASUS TURBO-GTX1070-8G PCB and single radial blower cooler',
-        caption: 'Disassembled bare GP104 PCB and single-fan radial blower shroud prior to testing.',
-        aspect: '4/3',
-      },
-      {
-        src: '/images/gpu/rsm-contour.jpg',
-        alt: 'Design-Expert 2D contour plot of GPU core temperature vs voltage and frequency',
-        caption: 'Design-Expert 2D contour plot showing core temperature dependence on core voltage versus frequency.',
-        aspect: '4/3',
+        src: '/images/learngen/oled-telemetry.jpg',
+        alt: 'Live small screen reading wind direction, wind speed, spin speed, and battery voltage',
+        caption: 'Live small screen showing wind direction, wind speed, spin speed, and battery voltage.',
         fit: 'contain',
       },
       {
-        src: '/images/gpu/card-hero.jpg',
-        alt: 'Reassembled single-fanned ASUS TURBO-GTX1070-8G graphics card',
-        caption: 'Single-fanned radial-blower ASUS TURBO-GTX1070-8G hardware unit.',
-        aspect: '16/10',
+        src: '/images/learngen/nacelle-interior.jpg',
+        alt: 'Inside the opened turbine housing showing steering gears, servo motor, and tidy wiring',
+        caption: 'Inside the opened housing showing the steering gears, servo motor, and tidy wiring.',
+        fit: 'contain',
+      },
+      {
+        src: '/images/learngen/modular-blade-parts.jpg',
+        alt: 'Three piece 3D printed blade set ready to snap together',
+        caption: 'Three piece 3D printed blade set designed to snap together for classroom demos.',
+        fit: 'contain',
+      },
+      {
+        src: '/images/learngen/dwg-general-assembly.jpg',
+        alt: 'Clean overall turbine assembly drawing made in SolidWorks',
+        caption: 'Clean overall assembly drawing created in SolidWorks before workshop fabrication.',
+        fit: 'contain',
       },
     ],
     table: {
-      heading: 'Peak Load (Run 4) vs. RSM Optimal Setting (Run 5)',
-      caption: 'Measured steady-state averages across 120 s CSV windows (n = 1 each, validated by 3 confirmation runs).',
-      columns: ['Metric', 'Run 4 (Peak: 0.90 V, 1683 MHz)', 'Run 5 (Opt: 0.80 V, 1506 MHz)', 'Change'],
+      heading: 'Bench and Blower Test Summary',
+      caption: 'Early 20 to 25 W targets in the planning document were design goals, not measured results.',
+      columns: ['Part Tested', 'Spin Speed (RPM)', 'Measured Output', 'What It Shows'],
       rows: [
-        ['GPU Core Temperature', '67.02 C', '58.43 C', '-8.6 C'],
-        ['IR Peak Rear PCB', '76.6 C (GP104 die)', '66.8 C (top edge)', '-9.8 C'],
-        ['GP104 Die Backside IR', '76.6 C', '63.9 C', '-12.7 C'],
-        ['Total Board Power', '161.8 W', '127.8 W', '-34.0 W (-21.0%)'],
-        ['Hashrate (KAWPOW)', '12.45 MH/s mean', '12.45 MH/s mean', '0% loss'],
+        ['Hand turned bench test', 'About 200', '1.0 to 2.0 W (approx 5 V)', 'Confirms wiring and generator produce power'],
+        ['3D printed PETG blades', '75.0', '2.02 W mechanical', 'Repeatable classroom build, easy to replace'],
+        ['Fiberglass blades', '108.2', '3.05 W mechanical', '51% more output from smoother, stiffer blades'],
+        ['3 cup wind sensor', '281.7', '1.41 W mechanical', 'Tracks live incoming wind speed'],
       ],
     },
     deliverables: [
-      '2-page Technical Audit Brief PDF',
-      'PSM I & PSM II reports and JMET journal draft',
-      '13-run CCD infrared thermography archive',
-      'Design-Expert 13 ANOVA & confirmation records',
+      '11 page formal technical report PDF',
+      'Working classroom turbine with live screen',
+      'SolidWorks 3D assemblies and workshop drawings',
+      'Tracked parts list and purchase receipts',
     ],
     scopeNote:
-      'Strictly individual study conducted exclusively on the single-fanned ASUS TURBO-GTX1070-8G. No other graphics card models are included in this audit.',
-  },
-  {
-    slug: 'sls-powder-bed-fusion',
-    category: 'design-opensource',
-    categoryLabel: 'Design & Open-Source',
-    isOpenSource: true,
-    badge: 'Open-Source Spec (Concept)',
-    title: '100 mm PA6 Polymer SLS Printer Blueprint',
-    shortTitle: '100 mm PA6 SLS Blueprint',
-    period: '2026 (Design Phase)',
-    organization: 'Independent Open-Source Project',
-    location: 'Malaysia',
-    role: 'System designer & documentation author',
-    summary:
-      'Open-source architecture blueprint, orthographic drawing, ASEAN BOM market estimate, and Class 1 safety interlock specification for a low-cost 220 C polymer SLS printer built with hand tools.',
-    heroPhoto: {
-      src: '/images/sls/orthographic-blueprint.svg',
-      alt: 'Orthographic vector blueprint of the 100 mm PA6 three-deck polymer SLS printer',
-      caption: 'Orthographic blueprint of the 500 x 420 x 640 mm three-deck thermally isolated polymer SLS design.',
-      aspect: 'auto',
-    },
-    blueprint: {
-      id: 'sls-pdf',
-      title: '100 mm PA6 SLS Printer Blueprint',
-      subtitle: 'Open-Source Design, ASEAN BOM Study & HSE Spec (CC BY 4.0)',
-      pdfPath: '/docs/sls-100mm-pa6-blueprint.pdf',
-      badge: 'Open-Source CC BY 4.0',
-      format: 'PDF Blueprint',
-      pages: '2 pages',
-      summary: 'Orthographic system drawing, zero-weld mechanical architecture, estimated ASEAN sourcing cost bands, and Class 1 laser / thermal safety matrix.',
-    },
-    specs: [
-      { label: 'Build volume', value: '100 x 100 x 100 mm', mono: true },
-      { label: 'Thermal deck', value: '220 C isolated', mono: true },
-      { label: 'Optical source', value: '5 W 450 nm diode', mono: true },
-      { label: 'Project stage', value: 'Design spec (not built)' },
-    ],
-    objective: [
-      'Commercial Selective Laser Sintering (SLS) machines remain far outside student and small-lab budgets. This independent open-source design study explores a compact 100 mm PA6/PA12 printer engineered around bolted sheet metal, 2020 aluminum extrusion, and off-the-shelf components buildable without welding, a lathe, or CNC machining.',
-      'Thermal safety, electrical protection, and laser interlocks are specified up front alongside mechanical packaging so the blueprint serves as a realistic, responsible starting point before fabrication.',
-    ],
-    methodology: [
-      'Separated the chassis into three thermal decks (500 x 420 x 640 mm) isolating cold electronics and XY gantry optics from the 220 C heated powder bed via a 200 x 200 x 4 mm Borosilicate 3.3 optical window and 5015 air-knife.',
-      'Specified zero-weld bolted 3 mm steel dual cylinders, PTFE sandwich wiper pistons, dual 250 mm SFU1204 ball screws (2:1 belted Z-drive targeting 0.01 mm/full step), and a counter-rotating 25 mm stainless steel recoater on MGN12H rails.',
-      'Benchmarked late-2026 sourcing across Pinduoduo+Malaysia versus AliExpress+Malaysia including mandatory HSE/PPE, powder dryer, and freight.',
-      'Defined hardware-first safety layers: Class 1 light-tight enclosure, dual-series door interlocks, hardware E-stop, KSD301 230 C thermal cutoffs, SIRIM 30 mA RCD, HEPA + activated carbon exhaust, and OD6+ laser safety eyewear.',
-    ],
-    outcomes: [
-      'Completed a cohesive Phase 2 design package combining orthographic vector blueprint, itemized BOM study, trade studies, and HSE safety matrix.',
-      'Estimated complete build cost (hardware plus mandatory HSE/PPE and powder tooling) at MYR 2,809 to 4,717 (approx. USD 631 to 1,060) via ASEAN sourcing, roughly 38% below equivalent AliExpress estimates.',
-      'Published openly under CC BY 4.0 with explicit stage gating ahead of SolidWorks SLDASM export and physical prototyping.',
-    ],
-    gallery: [],
-    table: {
-      heading: 'Estimated ASEAN Sourcing Cost Bands (Late 2026 Market Estimates)',
-      caption: 'Indicative planning estimates only. Verify supplier quotes and local compliance before purchasing.',
-      columns: ['Scope', 'Subsystems Included', 'PDD + MY (MYR)', 'AliEx + MY (MYR)'],
-      rows: [
-        ['Machine Hardware (A to E)', 'Frame, cylinders, SFU1204 Z, MGN12H recoater, heaters, 5 W laser, optics, BTT Octopus', '1,726 to 2,874', '3,067 to 5,192'],
-        ['Full Build + HSE (A to H)', 'Hardware plus Class 1 enclosure, PPE, PA6 powder, dryer, sieving, freight', '2,809 to 4,717', '4,509 to 7,605'],
-      ],
-    },
-    deliverables: [
-      'Open-source CC BY 4.0 PDF Blueprint & Safety Spec',
-      'Orthographic SVG system blueprint',
-      'Subsystems A to H ASEAN BOM pricing study',
-      'Validation gate roadmap (CAD, Thermal, Sintering)',
-    ],
-    scopeNote:
-      'Concept and CAD specification phase only. This machine has not yet been physically constructed, and no sintered print parts or measured tolerances are claimed.',
+      'Team project by four students (Group S5S6G2B). Output figures come from manual bench spins and an industrial blower rather than a calibrated wind tunnel.',
   },
   {
     slug: 'laptop-cooling-pad-cad',
-    category: 'design-opensource',
-    categoryLabel: 'Design & Open-Source',
-    badge: 'SolidWorks CAD & BOM',
-    title: 'Laptop Cooling Pad CAD Design',
+    category: 'projects',
+    categoryLabel: 'SolidWorks CAD Project',
+    badge: 'CAD Report PDF',
+    title: 'Four Fan Laptop Cooling Pad 3D Model and Drawings',
     shortTitle: 'Laptop Cooling Pad CAD',
-    period: 'Academic Project',
-    organization: 'UTeM (Group 2)',
+    period: 'Oct 2023 to Jan 2024',
+    organization: 'UTeM (BMKU 2323, Group 2)',
     location: 'Melaka, Malaysia',
-    role: 'CAD modeller & assembly drawing contributor',
+    role: 'Co lead for 3D modelling and drawings',
     summary:
-      'Four-fan honeycomb laptop cooling pad designed in SolidWorks with complete 3D assembly, exploded engineering drawing, USB/LCD control enclosure, and verified 15-part bill of materials.',
+      'Measured a real four fan laptop cooling pad by hand and rebuilt every part in SolidWorks with full assembly drawings, exploded views, and a 15 item parts list.',
+    keyResult: 'Complete 3D SolidWorks model, 23 part drawings, and 15 item parts list',
     heroPhoto: {
       src: '/images/cooling-pad/cad-assembly.jpg',
-      alt: 'Isometric SolidWorks render of the four-fan honeycomb laptop cooling pad assembly',
-      caption: 'SolidWorks isometric assembly showing dual 120 mm outer fans, dual 70 mm inner fans, and control PCB.',
-      aspect: '16/10',
+      alt: '3D SolidWorks model of the four fan laptop cooling pad showing two large and two small fans',
+      caption: '3D SolidWorks model showing the two large 120 mm fans, two smaller 70 mm fans, and metal mesh cover.',
+      fit: 'contain',
     },
-    blueprint: {
-      id: 'cooling-pad-pdf',
-      title: 'Laptop Cooling Pad CAD & BOM Sheet',
-      subtitle: 'SolidWorks Isometric Render, Exploded Drawing & 15-Part BOM',
-      pdfPath: '/docs/laptop-cooling-pad-sheet.pdf',
-      badge: 'CAD & BOM Sheet',
-      format: 'PDF Sheet',
-      pages: '1 page',
-      summary: 'Isometric CAD view, exploded Figure 5.3.1 drawing, and complete transcribed 15-part material and quantity table.',
+    report: {
+      id: 'cooling-pad-report',
+      title: 'Laptop Cooling Pad SolidWorks CAD Report',
+      subtitle: 'Modelling Steps, Engineering Drawings, and 15 Item Parts List',
+      pdfPath: '/docs/laptop-cooling-pad-report.pdf',
+      badge: 'CAD Only Project',
+      format: 'Technical Report',
+      pages: '7 pages',
+      summary: 'Explains how each part was measured and modelled in SolidWorks, key clearance checks, high resolution assembly drawings, and the complete 15 item weight and material list.',
     },
     specs: [
-      { label: 'CAD platform', value: 'SolidWorks', mono: true },
-      { label: 'Fan layout', value: '2x 120 mm + 2x 70 mm', mono: true },
-      { label: 'BOM items', value: '15 components', mono: true },
-      { label: 'Drawing type', value: 'Exploded A3 + BOM' },
+      { label: 'Course code', value: 'BMKU 2323', mono: true },
+      { label: 'Fan layout', value: '2 large + 2 small', mono: true },
+      { label: 'Parts list', value: '15 main items', mono: true },
+      { label: 'Drawings made', value: '23 part sheets' },
     ],
     objective: [
-      'Model a multi-fan ergonomic laptop cooling pad as a manufacturable multi-part SolidWorks assembly combining structural plastics, stainless steel mesh/hardware, rubber pads, and simple control electronics.',
+      'Take a real four fan laptop cooling pad, measure every piece accurately with calipers, and rebuild it completely in SolidWorks so every part fits together properly on screen and on paper.',
     ],
     methodology: [
-      'Created individual part models and mating constraints for the PE High Density base, stainless steel perforated cage, tilt-stand rod (AISI 321), silicone rubber pads, USB port subassembly, and ABS button extenders.',
-      'Arranged dual 120 x 120 mm outer fans and dual 70 x 70 mm inner fans inside a dark-grey honeycomb chassis with rear elevation stand slots.',
-      'Generated a ballooned exploded assembly drawing (Figure 5.3.1) and linked 15-item SolidWorks Bill of Materials.',
+      'Co led part measuring, 3D modelling, and drawing layouts alongside teammate Muhammad Afiq inside a four student group.',
+      'Built curved fan blades, copper motor coils, perforated metal mesh, and the honeycomb plastic base using SolidWorks modelling features.',
+      'Checked that the folding stand and front laptop stopper swing and rest without bumping other parts before exporting the 23 part sheets along with the assembly and exploded drawing set.',
     ],
     outcomes: [
-      'Produced a clean isometric CAD showcase render and complete ballooned exploded drawing suitable for manufacturing communication.',
-      'Documented part names, material assignments, and quantities transparently without inventing unverified airflow or cooling temperature figures.',
+      'Completed the full 3D assembly, four exploded subassembly views, 23 part drawings, and an 82 page group report.',
+      'Compiled a 15 item master parts list with material types and estimated part weights calculated inside SolidWorks.',
     ],
+    chart: {
+      heading: 'Component Weight Breakdown (from SolidWorks)',
+      subtitle: 'Estimated mass of the main assemblies calculated inside SolidWorks from assigned materials.',
+      mode: 'single',
+      bars: [
+        {
+          label: 'Main Plastic Base (1 part)',
+          afterPercent: 100,
+          afterDisplay: '1,813 g',
+          note: 'Main honeycomb support frame',
+        },
+        {
+          label: 'Top Metal Mesh Cover (1 part)',
+          afterPercent: 34,
+          afterDisplay: '625 g',
+          note: 'Protects fans while letting air pass',
+        },
+        {
+          label: 'Four Cooling Fans (2 large, 2 small)',
+          afterPercent: 12,
+          afterDisplay: '224 g',
+          note: 'Two 120 mm and two 70 mm fans',
+        },
+        {
+          label: 'Folding Metal Stand (1 part)',
+          afterPercent: 4,
+          afterDisplay: '79 g',
+          note: 'Raises laptop to comfortable typing angle',
+        },
+        {
+          label: 'Display, USB Ports, and Grip Pad',
+          afterPercent: 3,
+          afterDisplay: '57 g',
+          note: 'Fan control screen and laptop grip',
+        },
+      ],
+    },
     gallery: [
       {
         src: '/images/cooling-pad/exploded-bom.jpg',
-        alt: 'Ballooned SolidWorks exploded assembly engineering drawing with 15-part BOM table',
-        caption: 'Figure 5.3.1: Exploded SolidWorks engineering drawing and 15-part Bill of Materials.',
-        aspect: '4/3',
+        alt: 'Exploded 3D drawing showing how every part stacks together with numbered labels',
+        caption: 'Exploded assembly drawing with numbered balloons showing every part and its place in the 15 item list.',
+        fit: 'contain',
+      },
+      {
+        src: '/images/cooling-pad/master-assembly-dwg.jpg',
+        alt: 'Multi view assembly drawing showing top, side, bottom, and angled views',
+        caption: 'Overall assembly drawing showing top, side, bottom, and angled views for manufacturing review.',
+        fit: 'contain',
+      },
+      {
+        src: '/images/cooling-pad/part-cage-dwg.jpg',
+        alt: 'Drawing of the perforated stainless steel top mesh cover',
+        caption: 'Top perforated metal mesh cover drawing prepared in SolidWorks.',
+        fit: 'contain',
+      },
+      {
+        src: '/images/cooling-pad/subasm-fan12x12-exploded.jpg',
+        alt: 'Exploded drawing of one large 120 mm cooling fan assembly',
+        caption: 'Exploded view showing the blades, motor parts, and frame of one 120 mm cooling fan.',
         fit: 'contain',
       },
     ],
     table: {
-      heading: 'Verified 15-Part Bill of Materials (Key Groups)',
-      caption: 'Full 15-row BOM is included in the downloadable PDF sheet. Mass decimals from compressed source screenshots are omitted for accuracy.',
-      columns: ['Item', 'Part Name', 'Material', 'Qty'],
+      heading: 'Main Parts List Summary',
+      caption: 'Simplified view of the largest items. The complete 15 item parts list sits inside the 7 page PDF report.',
+      columns: ['Main Part', 'Material', 'Qty', 'Weight (g)'],
       rows: [
-        ['1', 'Base', 'PE High Density', '1'],
-        ['2 & 3', 'Assembly Fan 7x7 & 12x12', 'Subassemblies', '2 each'],
-        ['4 & 5', 'LCD Assembly & USB Assembly', 'Subassemblies (Cu / Al-Bronze)', '1 each'],
-        ['6 & 10', 'USB Cover & LCD Enclosure', 'PE High Density', '1 each'],
-        ['7 & 8', 'Adjustable Stand Fix & Rod Stand', 'HDPE / AISI 321 SS', '1 each'],
-        ['9', 'Button Extender', 'ABS', '3'],
-        ['11 & 14', 'Rubber Pad (2x) & Laptop Grip Foam (1x)', 'Silicon Rubber / PEEK', '3'],
-        ['12 & 13', 'Top Perforated Cage & M2.5 x 5 PHMS', 'Stainless Steel', '1 + 4'],
-        ['15', 'Laptop Grip', 'PE High Density', '1'],
+        ['Main Plastic Base', 'High density plastic', '1', '1,813.24'],
+        ['Top Metal Mesh Cover', 'Stainless steel', '1', '624.55'],
+        ['Large Cooling Fans (120 mm)', 'Plastic, copper, iron', '2', '63.63 each'],
+        ['Small Cooling Fans (70 mm)', 'Plastic, copper, iron', '2', '48.24 each'],
+        ['Folding Support Stand', 'Stainless steel', '1', '78.82'],
+        ['Control Screen Module', 'Copper, acrylic, bronze', '1', '32.42'],
+        ['USB Port Board', 'Copper, bronze', '1', '18.58'],
+        ['Laptop Grip Pad', 'PEEK plastic', '1', '5.73'],
       ],
     },
     deliverables: [
-      '1-page PDF CAD & BOM Reference Sheet',
-      'SolidWorks isometric assembly render',
-      'Ballooned exploded engineering drawing (Figure 5.3.1)',
+      '7 page SolidWorks CAD report PDF',
+      'Exploded and overall assembly drawings',
+      'Complete 15 item parts and weight list',
     ],
     scopeNote:
-      'Academic CAD modelling project only. No physical prototype test temperatures or CFD airflow claims are published here.',
+      'Digital 3D modelling and technical drawing project only. No physical cooling pad was built and no airflow or temperature tests were performed.',
   },
   {
-    slug: 'design-optimization',
-    category: 'thermal-analysis',
-    categoryLabel: 'Thermal & Analysis',
-    badge: 'Coursework Pack',
-    title: 'Engineering Design Optimization: Graphical, SQP & Pareto Workflows',
-    shortTitle: 'Design Optimization Pack',
-    period: '2026 (BMKU4383)',
-    organization: 'UTeM FTKM',
-    location: 'Melaka, Malaysia',
-    role: 'Undergraduate engineer',
+    slug: 'sls-powder-bed-fusion',
+    category: 'projects',
+    categoryLabel: 'Self Directed Research',
+    badge: 'Ongoing Research Study',
+    title: 'Learning Study: How Compact SLS 3D Printers Work',
+    shortTitle: 'SLS Printer Research Study',
+    period: '2026 (Ongoing)',
+    organization: 'Personal Self Study',
+    location: 'Penang, Malaysia',
+    role: 'Independent learner and researcher',
     summary:
-      'Four structured engineering optimization studies solved with MATLAB R2026b (graphical feasibility, interval search, fmincon SQP with KKT checks, fgoalattain Pareto) and Microsoft Excel Solver.',
+      'Ongoing personal study exploring how compact laser powder 3D printers control heat, protect operators from laser light and fine dust, and estimate rough parts cost before any CAD design starts.',
+    keyResult: 'Ongoing personal study covering heat control, laser safety, and rough parts cost',
     heroPhoto: {
-      src: '/images/optimization/heat-exchanger-pareto.jpg',
-      alt: 'MATLAB Pareto front plotting heat transfer against material cost for a 10-fin heat exchanger',
-      caption: 'Assignment 4: Multi-objective Pareto front trading heat transfer Q against fin cost C.',
-      aspect: '4/3',
+      src: '/images/sls/orthographic-blueprint.svg',
+      alt: 'Early concept diagram showing three stacked temperature zones for studying an SLS printer',
+      caption: 'Early study sketch mapping how electronics stay cool while the middle powder chamber reaches 220 °C.',
+      fit: 'contain',
     },
-    blueprint: {
-      id: 'opt-pdf',
-      title: 'Design Optimization Reference Pack',
-      subtitle: 'BMKU4383 Methods, Results Table & MATLAB Plots',
-      pdfPath: '/docs/design-optimization-pack.pdf',
-      badge: 'Technical Pack',
-      format: 'PDF Pack',
-      pages: '1 page',
-      summary: 'Concise summary of all four optimization assignments with exact solver optima, KKT multiplier checks, and MATLAB plots.',
+    report: {
+      id: 'sls-study',
+      title: 'Polymer SLS Self Directed Research Notes',
+      subtitle: 'Ongoing Learning Notes, Safety Checklist, and Budget Bands',
+      pdfPath: '/docs/sls-printer-research-study.pdf',
+      badge: 'Concept Research Only',
+      format: 'Research Notes',
+      pages: '4 pages',
+      summary: 'Covers my learning goals, early three zone heat separation notes, required laser and dust safety layers, and rough late 2026 supplier budget estimates.',
     },
     specs: [
-      { label: 'Course code', value: 'BMKU4383', mono: true },
-      { label: 'MATLAB toolbox', value: 'fmincon / fgoalattain', mono: true },
-      { label: 'Excel engines', value: 'LP Simplex & GRG', mono: true },
-      { label: 'Key study', value: '10-fin Pareto trade-off' },
+      { label: 'Project stage', value: 'Early learning study' },
+      { label: 'Target part size', value: '100 x 100 x 100 mm', mono: true },
+      { label: 'Heated chamber', value: '220 °C target', mono: true },
+      { label: 'Build status', value: 'Not designed or built' },
     ],
     objective: [
-      'Formulate real mechanical design problems with explicit decision variables, objective functions, and active physical constraints, then cross-check analytical intuition with numerical solvers.',
+      'Industrial laser powder 3D printers make strong nylon parts without support structures, yet students rarely get to see how they work inside. I started this personal study to understand the engineering challenges before ever trying to design or build one.',
+      'My goal right now is learning clearly: how to keep heat away from motors and electronics, how to spread fine powder evenly, and what safety gear is mandatory from day one.',
     ],
     methodology: [
-      'Assignment 1: Plotted feasible regions in MATLAB for 2-variable linear programming and a minimum-mass thin-walled tubular column under compressive stress and Euler buckling.',
-      'Assignment 2: Built auditable Microsoft Excel Solver workbooks solving linear (LP Simplex) and nonlinear (GRG Nonlinear) constrained problems.',
-      'Assignment 3: Coded Grid Search, Golden Section, and Fibonacci Search from scratch in MATLAB and benchmarked evaluation counts against built-in fminbnd.',
-      'Assignment 4: Solved minimum-weight steel cantilever beam design via fmincon (SQP) with KKT verification, and mapped a 10-fin aluminum heat exchanger Pareto frontier using weighted sums and fgoalattain.',
+      'Mapped a simple three zone layout keeping the laser and electronics in cool top and bottom bays while isolating a 220 °C heated powder bed in the middle behind heat resistant glass.',
+      'Studied practical mechanical parts that could be maintained with basic hand tools, such as bolted steel powder boxes, PTFE wiper seals, ball screws, and linear rails.',
+      'Listed mandatory safety protections first: fully closed box with door cutoff switches, proper laser safety goggles, thermal cutoff switches, electrical safety breaker, and fine dust filtration.',
+      'Checked rough late 2026 prices from regional and international online stores to understand whether a student scale build would ever be realistic.',
     ],
     outcomes: [
-      'Tubular column minimum-mass optimum at R* = 0.1553 m, t* = 0.410 mm, m* = 15.70 kg along the stress-buckling intersection.',
-      'Fibonacci interval search cut function evaluations by 65% versus uniform grid search (44 vs 127 evaluations) at 0.001 tolerance.',
-      'Cantilever beam mass reduced by 82.7% from initial guess to 10.88 kg, mathematically verified by strictly positive KKT multipliers.',
-      'Heat exchanger fgoalattain compromise delivered 63.3% of the heat-transfer gain at 36.7% of the material cost range (Q* = 530.58 W, Cost = $420.08).',
+      'Put together a clear four page learning notebook turning scattered research into simple requirements and safety checkpoints.',
+      'Set clear next steps before spending money on parts: learn the full SolidWorks layout, double check heat isolation, and test every safety switch conceptually first.',
     ],
-    gallery: [
-      {
-        src: '/images/optimization/tubular-column-feasible.jpg',
-        alt: 'MATLAB feasible design plot (zoomed optimum region) for minimum-mass thin-walled tubular column',
-        caption: 'Assignment 1 (Q3, zoomed optimum region): Tubular column stress vs Euler buckling feasible boundary and mass contours.',
-        aspect: '4/3',
-        fit: 'contain',
-      },
-      {
-        src: '/images/optimization/tubular-column-domain.jpg',
-        alt: 'Full design domain contours for tubular column optimization',
-        caption: 'Assignment 1 (Q3, full domain): Design domain (R and t bounds) with objective mass contours.',
-        aspect: '4/3',
-        fit: 'contain',
-      },
-    ],
+    chart: {
+      heading: 'Rough Student Budget Study (Late 2026 Estimates)',
+      subtitle: 'Preliminary cost ranges researched across suppliers to check feasibility before designing.',
+      mode: 'single',
+      bars: [
+        {
+          label: 'Core Printer Parts (Regional Sourcing)',
+          afterPercent: 38,
+          afterDisplay: 'RM 1,726 to 2,874',
+          note: 'Frame, motors, heaters, laser, controller',
+        },
+        {
+          label: 'Full Safe Setup (Regional Sourcing)',
+          afterPercent: 62,
+          afterDisplay: 'RM 2,809 to 4,717',
+          note: 'Adds safety box, goggles, nylon powder, filter',
+        },
+        {
+          label: 'Core Printer Parts (International Sourcing)',
+          afterPercent: 68,
+          afterDisplay: 'RM 3,067 to 5,192',
+          note: 'Same core hardware from global stores',
+        },
+        {
+          label: 'Full Safe Setup (International Sourcing)',
+          afterPercent: 100,
+          afterDisplay: 'RM 4,509 to 7,605',
+          note: 'Full safe setup including shipping',
+        },
+      ],
+      footnote: 'Preliminary market estimates for personal learning only, not supplier quotes.',
+    },
+    gallery: [],
     table: {
-      heading: 'Verified Optimum Summary',
-      columns: ['Study', 'Method / Tool', 'Verified Result'],
+      heading: 'Current Learning Progress',
+      caption: 'This project is strictly early stage research. No final CAD assembly or physical machine exists yet.',
+      columns: ['Study Stage', 'What It Covers', 'Current Status'],
       rows: [
-        ['A1 Q3: Tubular Column', 'MATLAB graphical stress/buckling', 'R* = 0.1553 m, t* = 0.410 mm, m* = 15.70 kg'],
-        ['A2: Solver Workbooks', 'Excel LP Simplex & GRG Nonlinear', 'Auditable linear & nonlinear verification'],
-        ['A3: Unconstrained 1D', 'Grid / Golden / Fibonacci vs fminbnd', 'x* = ln(4) ~ 1.3863 (44 evals Fibonacci)'],
-        ['A4 Q1: Cantilever Beam', 'fmincon (SQP) + KKT check', 'w* = 10 mm, t* = 69.28 mm, m* = 10.88 kg'],
-        ['A4 Q2: 10-Fin Exchanger', 'Pareto sweep + fgoalattain', 't* = 2.10 mm, Q* = 530.58 W, $420.08'],
+        ['Heat separation', 'Keeping electronics cool away from the 220 °C heated powder bed', 'Early notes completed'],
+        ['Laser and dust safety', 'Closed box, door switches, goggles, heat cutoffs, dust filter', 'Checklist documented'],
+        ['Detailed 3D CAD', 'Full SolidWorks model with exact bolt holes and tolerances', 'Not started yet'],
+        ['Physical build', 'Buying parts, building hardware, and safe testing', 'Not started yet'],
       ],
     },
     deliverables: [
-      '1-page PDF Technical Reference Pack',
-      'MATLAB R2026b scripts and graphical/Pareto plots',
-      'Excel Solver optimization workbooks',
+      '4 page personal research notes PDF',
+      'Early three zone layout diagram',
+      'Laser, heat, and dust safety checklist',
+      'Staged learning plan',
     ],
     scopeNote:
-      'Academic coursework problems solved under stated textbook boundary assumptions.',
+      'Ongoing personal learning and research project only. This is not a finished design, not an open source hardware release, and no machine has been built or tested.',
   },
   {
     slug: 'pca-rd-internship',
     category: 'industrial',
     categoryLabel: 'Industrial Experience',
-    title: 'R&D Industrial Internship: PCA Group Sdn. Bhd.',
+    title: 'R&D Internship at PCA Group Sdn. Bhd.',
     shortTitle: 'PCA Group R&D Internship',
-    period: '21 Jul to 26 Sep 2025 (10 weeks)',
+    period: '21 Jul to 26 Sep 2025',
     organization: 'PCA Group Sdn. Bhd.',
     location: 'Nilai, Negeri Sembilan',
     role: 'Research and Development Intern',
     summary:
-      'Ten-week R&D internship preparing 2D/3D engineering drawings in SolidWorks, DraftSight, and AutoCAD, revising structural signage assemblies, and supporting HiPot electrical safety inspections.',
+      'Spent ten weeks helping the R&D team update 2D and 3D signage drawings, support workshop fabrication, and assist LED electrical safety checks for retail and petrol brands.',
+    keyResult: '10 weeks updating 2D and 3D signage drawings and supporting LED safety tests',
     heroPhoto: {
       src: '/images/pca/solidworks-totem.jpg',
-      alt: 'Exploded SolidWorks structural assembly of a commercial signage totem frame',
-      caption: 'Exploded SolidWorks structural assembly of a modular signage totem frame and cladding panels.',
-      aspect: '16/10',
+      alt: 'Exploded 3D SolidWorks drawing of a tall commercial signage frame and outer metal panels',
+      caption: 'Example 3D SolidWorks exploded drawing showing a commercial signage frame and sheet metal panels.',
+      fit: 'contain',
     },
     specs: [
-      { label: 'Window', value: '21 Jul to 26 Sep 2025', mono: true },
+      { label: 'Dates', value: '21 Jul to 26 Sep 2025', mono: true },
       { label: 'Duration', value: '10 weeks', mono: true },
-      { label: 'CAD tools', value: 'SolidWorks, DraftSight, AutoCAD' },
-      { label: 'Testing exposure', value: 'HiPot LED safety check' },
+      { label: 'Main software', value: 'SolidWorks, AutoCAD' },
+      { label: 'Safety check', value: 'HiPot LED testing' },
     ],
     objective: [
-      'Apply mechanical CAD, sheet metal detailing, and engineering documentation discipline inside an active industrial R&D team serving international retail and petrol brands.',
+      'See how engineering drawings move from computer screens into real steel frames, bent sheet metal panels, and safety tested illuminated signs for major retail and petrol stations.',
     ],
     methodology: [
-      'Prepared and revised 2D engineering drawings and 3D assembly models in SolidWorks, DraftSight, and AutoCAD.',
-      'Assisted in detailing commercial signage structures, pylons, support frames, mounting brackets, and sheet metal parts.',
-      'Maintained drawing revision logs and technical documentation aligned with manufacturing and client requirements.',
-      'Participated in fabrication floor inspections and electrical safety testing, including HiPot testing for illuminated LED signage.',
+      'Updated 2D manufacturing drawings and 3D models using SolidWorks, DraftSight, and AutoCAD.',
+      'Detailed pylons, steel support frames, mounting brackets, and outer sheet metal covers.',
+      'Tracked drawing revisions and checked directly with workshop staff during fabrication and assembly.',
+      'Assisted final visual quality checks and HiPot electrical safety testing on completed LED signs.',
     ],
     outcomes: [
-      'Delivered traceable drawing revisions and manufacturing-ready documentation across a 10-week live R&D schedule.',
-      'Built practical insight linking CAD assembly modelling directly to sheet-metal fabrication, assembly, and electrical safety compliance.',
+      'Kept drawing updates accurate and clearly tracked throughout an active 10 week production schedule.',
+      'Learned how design choices on screen affect real welding, sheet metal bending, assembly time, and electrical safety.',
     ],
     gallery: [],
+    table: {
+      heading: 'Summary of Internship Responsibilities',
+      columns: ['Work Area', 'What I Did', 'Tools Used'],
+      rows: [
+        ['2D and 3D Drawings', 'Updated signage frames, brackets, pylons, and sheet metal panels', 'SolidWorks, DraftSight, AutoCAD'],
+        ['Workshop Coordination', 'Shared revised drawings and followed progress with assembly teams', 'Revision logs and shop drawings'],
+        ['Quality and Safety Checks', 'Supported visual inspections and electrical safety testing on LED signs', 'HiPot tester and check sheets'],
+      ],
+    },
     deliverables: [
-      '2D/3D signage structural drawing revisions',
-      'Weekly progress logs and university industrial training dossier',
-      'Quality and HiPot safety inspection participation records',
+      'Updated 2D and 3D signage drawings',
+      'Weekly training logbooks and report',
+      'Inspection and HiPot safety support',
     ],
     scopeNote:
-      'Confidential employer drawings, dimensions, customer trademarks, and factory floor images containing third-party brand logos are intentionally excluded.',
+      'Confidential employer drawings, dimensions, customer trademarks, and factory floor images showing third party brands are excluded.',
   },
   {
     slug: 'sam-aerospace-manufacturing',
     category: 'industrial',
     categoryLabel: 'Industrial Experience',
-    title: 'Aerospace Precision Manufacturing: SAM Singapore & Penang',
+    title: 'Aerospace CNC Manufacturing: SAM Singapore and Penang',
     shortTitle: 'SAM Aerospace Manufacturing',
     period: 'Mar 2022 to Sep 2023',
-    organization: 'Avitron Pte. Ltd. & SAM Aviatron (M)',
-    location: 'Singapore & Penang',
-    role: 'Apprentice Machinist & Industrial Trainee',
+    organization: 'Avitron Pte. Ltd. and SAM Aviatron (M)',
+    location: 'Singapore and Penang',
+    role: 'Apprentice Machinist and Industrial Trainee',
     summary:
-      'Sixteen months of precision aerospace CNC manufacturing exposure across Singapore and Penang covering multi-axis setup, nacelle beam fixture alignment, dimensional inspection, and overhead crane rigging.',
+      'Sixteen months working inside aerospace CNC factories in Penang and Singapore, setting up heavy fixtures, aligning aircraft parts with dial gauges, and checking final dimensions.',
+    keyResult: '16 months of aerospace CNC setup, dial alignment, and part inspection in SG and Penang',
     heroPhoto: {
       src: '/images/sam/pg-dial-indicator.jpg',
-      alt: 'Aerospace aluminum nacelle beam inspected with magnetic-base dial indicators',
-      caption: 'Aerospace aluminum nacelle beam alignment check using magnetic-base dial indicators on a CNC fixture.',
-      aspect: '4/3',
+      alt: 'Checking alignment of an aluminium aircraft structural beam using dial gauges on a CNC fixture',
+      caption: 'Checking alignment of an aircraft aluminium structural beam using dial gauges on a CNC fixture.',
+      fit: 'contain',
     },
     specs: [
-      { label: 'Singapore tenure', value: 'Sep 2022 to Sep 2023', mono: true },
-      { label: 'Penang tenure', value: 'Mar to Jul 2022', mono: true },
-      { label: 'Sector', value: 'Aerospace CNC Mfg' },
-      { label: 'Equipment', value: '3 & 5-axis CNC, cranes' },
+      { label: 'Singapore', value: 'Sep 2022 to Sep 2023', mono: true },
+      { label: 'Penang', value: '7 Mar to 22 Jul 2022', mono: true },
+      { label: 'Industry', value: 'Aerospace CNC' },
+      { label: 'Equipment', value: '3 and 5 axis CNC' },
     ],
     objective: [
-      'Build firsthand shop-floor understanding of how high-specification aerospace components move from engineering blueprints to inspected, compliant physical hardware.',
+      'Build real shop floor experience turning raw metal and strict aerospace drawings into precisely machined, inspected aircraft engine and structural parts.',
     ],
     methodology: [
-      'Penang (SAM Aviatron, 19 weeks): Installed CNC fixtures for aerospace nacelle beams, performed clamping, machine probing, datum alignment, overhead crane rigging, and in-process inspection with dial indicators, calipers, micrometers, and height gauges.',
-      'Singapore (Avitron Pte. Ltd., 1 year): Operated CNC machines inside an international aerospace production environment, interpreted technical blueprints, handled tooling setup and troubleshooting, and executed post-machining deburring, cleaning, and visual QA.',
+      'In Penang (19 weeks): Installed heavy fixtures for aircraft nacelle beams using overhead bridge cranes, torque wrenches, shims, and dial gauges. Loaded pallets with Fastems automation, cleared debris before cuts, assisted Auto Datum probing, and recorded 24 point flatness checks and gauge inspections.',
+      'In Singapore (1 year): Operated aerospace CNC machines, read technical blueprints and tolerances, handled tool setups and basic troubleshooting, measured finished parts, and carried out deburring, cleaning, and final visual checks.',
     ],
     outcomes: [
-      'Gained rare pre-graduation cross-border aerospace manufacturing experience in both Malaysia and Singapore.',
-      'Developed disciplined habits around tolerance verification, measurement repeatability, safety procedures, and clear communication between engineering offices and production floors.',
+      'Gained 16 months of hands on aerospace manufacturing experience across two countries before completing my degree.',
+      'Developed strict habits in careful measurement, tool safety, housekeeping (5S), debris prevention (FOD), and complete paperwork traceability.',
     ],
     gallery: [
       {
         src: '/images/sam/sg-cnc-casing.jpg',
-        alt: 'Horizontal CNC spindle setup alongside a cylindrical aerospace engine casing',
-        caption: 'SAM Singapore: Horizontal CNC spindle beside a machined cylindrical aerospace engine casing.',
-        aspect: '3/4',
+        alt: 'CNC machine beside a cylindrical aerospace engine casing in Singapore',
+        caption: 'Machining setup beside a cylindrical aerospace engine casing at Avitron Singapore.',
+        fit: 'contain',
       },
       {
         src: '/images/sam/pg-fixture-setup.jpg',
-        alt: 'Installing modular locating blocks and clamps on a CNC fixture table',
-        caption: 'SAM Penang: Installing modular locating blocks and workholding clamps inside a CNC machining centre.',
-        aspect: '4/3',
+        alt: 'Setting up modular locating blocks and clamps on a CNC fixture table',
+        caption: 'Setting up locating blocks and clamps inside a Penang CNC machining centre.',
+        fit: 'contain',
       },
       {
         src: '/images/sam/pg-height-gauge.jpg',
-        alt: 'Operating a Mitutoyo height gauge on a granite surface plate',
-        caption: 'SAM Penang: Dimensional inspection of a machined structural beam with a Mitutoyo height gauge.',
-        aspect: '3/4',
+        alt: 'Checking part height with a Mitutoyo height gauge on a granite table',
+        caption: 'Checking part dimensions with a Mitutoyo height gauge on a granite inspection table.',
+        fit: 'contain',
       },
     ],
+    table: {
+      heading: 'Summary of Both Aerospace Placements',
+      columns: ['Placement', 'Period', 'Main Responsibilities', 'Equipment and Gauges'],
+      rows: [
+        [
+          'SAM Aviatron (Penang)',
+          '7 Mar to 22 Jul 2022',
+          'Fixture setup, crane lifting, pallet loading, probing support, flatness and final part inspection',
+          '5 axis CNC, Fastems pallets, overhead crane, dial indicators, bore, height, Go and No Go gauges',
+        ],
+        [
+          'Avitron Pte. Ltd. (Singapore)',
+          'Sep 2022 to Sep 2023',
+          'Operating CNC machines, blueprint reading, tool prep, deburring, cleaning, and visual quality checks',
+          'Aerospace CNC machines, calipers, micrometers, inspection tools, workshop safety equipment',
+        ],
+      ],
+    },
     deliverables: [
-      '1-year Apprentice Machinist term (Avitron Pte. Ltd., Singapore)',
-      '19-week Industrial Training report (SAM Aviatron Penang)',
-      'Cross-border aerospace quality & safety foundation',
+      '1 year Apprentice Machinist experience (Singapore)',
+      '19 week Industrial Training report (Penang)',
+      'Verified setup, probing, and quality inspection skills',
     ],
     scopeNote:
-      'Specific customer part numbers, tolerances, proprietary process sheets, and quality inspection forms are excluded under confidentiality norms.',
+      'Specific customer part numbers, drawing references, tolerances, and inspection sheets are omitted for employer confidentiality.',
   },
 ];
 
-export function getFeaturedProject(): ProjectCaseStudy {
-  return projects.find((p) => p.featured) ?? projects[0];
-}
-
-export function getAllBlueprints(): BlueprintDoc[] {
+export function getAllReports(): ReportDoc[] {
   return projects
-    .map((p) => p.blueprint)
-    .filter((doc): doc is BlueprintDoc => Boolean(doc));
+    .map((p) => p.report)
+    .filter((doc): doc is ReportDoc => Boolean(doc));
 }

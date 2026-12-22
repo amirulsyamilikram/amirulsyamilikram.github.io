@@ -53,18 +53,18 @@ const { project, prevProject, nextProject } = Astro.props;
             {project.summary}
           </p>
 
-          {project.blueprint && (
+          {project.report && (
             <div class="mt-6 flex flex-wrap items-center gap-3">
               <a
-                href={withBase(project.blueprint.pdfPath)}
+                href={withBase(project.report.pdfPath)}
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-primary"
               >
-                Open PDF blueprint ({project.blueprint.pages})
+                Open technical report ({project.report.pages})
               </a>
               <a
-                href={withBase(project.blueprint.pdfPath)}
+                href={withBase(project.report.pdfPath)}
                 download
                 class="btn-secondary"
               >
@@ -94,20 +94,14 @@ const { project, prevProject, nextProject } = Astro.props;
     </div>
   </section>
 
-  <!-- Hero visual & key specs -->
+  <!-- Uncropped hero visual and key specs -->
   <section class="border-b border-line bg-paper">
     <div class="container-dossier py-10 md:py-14 space-y-6">
       <figure class="photo-frame">
         <img
           src={withBase(project.heroPhoto.src)}
           alt={project.heroPhoto.alt}
-          class:list={[
-            'w-full',
-            project.heroPhoto.aspect === 'auto'
-              ? 'h-auto object-contain bg-white p-3 sm:p-5'
-              : 'max-h-[540px] object-cover',
-          ]}
-          style={project.heroPhoto.position ? `object-position: ${project.heroPhoto.position};` : undefined}
+          class="w-full h-auto max-h-[560px] object-contain bg-surface-subtle mx-auto block p-2"
           loading="eager"
           decoding="async"
         />
@@ -133,7 +127,7 @@ const { project, prevProject, nextProject } = Astro.props;
       <div class="lg:col-span-8 space-y-10 min-w-0">
         <div>
           <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink pb-2.5 border-b border-line">
-            Project overview &amp; objective
+            What this project is about
           </h2>
           <div class="mt-4 space-y-3.5 text-base leading-relaxed text-ink-muted max-w-[64ch]">
             {project.objective.map((paragraph) => (
@@ -144,7 +138,7 @@ const { project, prevProject, nextProject } = Astro.props;
 
         <div>
           <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink pb-2.5 border-b border-line">
-            Contribution &amp; execution
+            What I did
           </h2>
           <ul class="mt-4 space-y-2.5 text-base leading-relaxed text-ink-muted max-w-[64ch] list-disc pl-5">
             {project.methodology.map((step) => (
@@ -155,7 +149,7 @@ const { project, prevProject, nextProject } = Astro.props;
 
         <div>
           <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink pb-2.5 border-b border-line">
-            What was achieved
+            Key results
           </h2>
           <ul class="mt-4 space-y-2.5 text-base leading-relaxed text-ink-muted max-w-[64ch] list-disc pl-5">
             {project.outcomes.map((outcome) => (
@@ -163,6 +157,93 @@ const { project, prevProject, nextProject } = Astro.props;
             ))}
           </ul>
         </div>
+
+        {project.chart && (
+          <div>
+            <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink pb-2.5 border-b border-line">
+              {project.chart.heading}
+            </h2>
+            <p class="mt-3 text-sm leading-relaxed text-ink-muted max-w-[64ch]">
+              {project.chart.subtitle}
+            </p>
+            <div class="mt-4 rounded-xl border border-line bg-paper p-5 sm:p-6">
+              {project.chart.mode === 'comparison' && (
+                <div class="mb-5 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-ink-muted">
+                  <span class="inline-flex items-center gap-2">
+                    <span aria-hidden="true" class="inline-block h-2.5 w-2.5 rounded-sm bg-slate-400"></span>
+                    {project.chart.beforeLabel ?? 'Before'}
+                  </span>
+                  <span class="inline-flex items-center gap-2">
+                    <span aria-hidden="true" class="inline-block h-2.5 w-2.5 rounded-sm bg-accent"></span>
+                    {project.chart.afterLabel ?? 'After'}
+                  </span>
+                </div>
+              )}
+
+              <div class="space-y-5">
+                {project.chart.bars.map((bar) => (
+                  <div class="space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                      <span class="text-sm font-semibold text-ink">{bar.label}</span>
+                      {bar.note && (
+                        <span class="rounded-full bg-accent-soft px-2.5 py-0.5 text-xs font-medium text-accent">
+                          {bar.note}
+                        </span>
+                      )}
+                    </div>
+
+                    {project.chart?.mode === 'comparison' && bar.beforePercent !== undefined && (
+                      <div class="space-y-1.5">
+                        <div class="flex items-center gap-3">
+                          <div class="h-3.5 flex-1 rounded-full bg-surface-subtle overflow-hidden">
+                            <div
+                              class="h-full min-w-[8px] rounded-full bg-slate-400"
+                              style={`width: ${bar.beforePercent}%`}
+                            ></div>
+                          </div>
+                          <span class="w-28 shrink-0 text-right font-mono text-xs text-slate-700 tabular-nums">
+                            {bar.beforeDisplay}
+                          </span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                          <div class="h-3.5 flex-1 rounded-full bg-surface-subtle overflow-hidden">
+                            <div
+                              class="h-full min-w-[8px] rounded-full bg-accent"
+                              style={`width: ${bar.afterPercent}%`}
+                            ></div>
+                          </div>
+                          <span class="w-28 shrink-0 text-right font-mono text-xs font-semibold text-ink tabular-nums">
+                            {bar.afterDisplay}
+                          </span>
+                        </div>
+                      </div>
+                    )}
+
+                    {project.chart?.mode === 'single' && (
+                      <div class="flex items-center gap-3">
+                        <div class="h-4 flex-1 rounded-full bg-surface-subtle overflow-hidden">
+                          <div
+                            class="h-full min-w-[8px] rounded-full bg-accent"
+                            style={`width: ${bar.afterPercent}%`}
+                          ></div>
+                        </div>
+                        <span class="w-36 shrink-0 text-right font-mono text-xs font-semibold text-ink tabular-nums">
+                          {bar.afterDisplay}
+                        </span>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              {project.chart.footnote && (
+                <p class="mt-5 pt-3 border-t border-line text-xs text-ink-muted">
+                  {project.chart.footnote}
+                </p>
+              )}
+            </div>
+          </div>
+        )}
 
         {project.table && (
           <div>
@@ -174,7 +255,7 @@ const { project, prevProject, nextProject } = Astro.props;
                 <thead class="bg-surface-subtle text-ink">
                   <tr>
                     {project.table.columns.map((col) => (
-                      <th class="px-3 py-2.5 font-semibold leading-snug border-b border-line">{col}</th>
+                      <th class:list={['px-3 py-2.5 font-semibold leading-snug border-b border-line', col.length <= 16 && 'whitespace-nowrap']}>{col}</th>
                     ))}
                   </tr>
                 </thead>
@@ -199,18 +280,18 @@ const { project, prevProject, nextProject } = Astro.props;
       </div>
 
       <aside class="lg:col-span-4 space-y-5 min-w-0">
-        {project.blueprint && (
+        {project.report && (
           <div class="rounded-xl border border-ink/15 bg-paper p-5">
-            <p class="text-xs font-medium text-accent">{project.blueprint.badge}</p>
-            <h2 class="mt-1.5 text-base font-semibold text-ink">{project.blueprint.title}</h2>
-            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{project.blueprint.summary}</p>
+            <p class="text-xs font-medium text-accent">Need deeper engineering details?</p>
+            <h2 class="mt-1.5 text-base font-semibold text-ink">{project.report.title}</h2>
+            <p class="mt-1.5 text-sm leading-relaxed text-ink-muted">{project.report.summary}</p>
             <a
-              href={withBase(project.blueprint.pdfPath)}
+              href={withBase(project.report.pdfPath)}
               target="_blank"
               rel="noopener noreferrer"
               class="btn-primary w-full mt-4 !min-h-[40px] !py-2 text-sm"
             >
-              Open PDF ({project.blueprint.pages})
+              Open PDF ({project.report.pages})
             </a>
           </div>
         )}
@@ -227,7 +308,7 @@ const { project, prevProject, nextProject } = Astro.props;
         </div>
 
         <div class="rounded-xl border border-blue-200 bg-accent-soft p-5">
-          <h2 class="text-sm font-semibold text-ink">Verification &amp; scope note</h2>
+          <h2 class="text-sm font-semibold text-ink">Verification and scope note</h2>
           <p class="mt-2 text-sm leading-relaxed text-ink-muted">
             {project.scopeNote}
           </p>
@@ -236,33 +317,27 @@ const { project, prevProject, nextProject } = Astro.props;
     </div>
   </section>
 
-  <!-- Project photo gallery -->
+  <!-- Uncropped photo and drawing gallery -->
   {project.gallery.length > 0 && (
     <section class="border-b border-line bg-paper">
       <div class="container-dossier py-12 md:py-16">
         <h2 class="text-xl sm:text-2xl font-bold tracking-[-0.02em] text-ink pb-3 border-b border-line">
-          Photos, CAD &amp; test evidence
+          Photographs and drawings
         </h2>
-        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+        <div
+          class:list={[
+            'mt-6 grid grid-cols-1 gap-6 items-start',
+            project.gallery.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2',
+          ]}
+        >
           {project.gallery.map((photo) => (
             <figure class="photo-frame">
               <img
                 src={withBase(photo.src)}
                 alt={photo.alt}
-                class:list={[
-                  'w-full bg-white',
-                  photo.fit === 'contain'
-                    ? 'aspect-[4/3] object-contain p-1'
-                    : photo.aspect === '16/9'
-                    ? 'aspect-[16/9] object-contain'
-                    : photo.aspect === '16/10'
-                    ? 'aspect-[16/10] object-cover'
-                    : photo.aspect === '3/4'
-                    ? 'h-[440px] w-full object-contain bg-surface-subtle'
-                    : 'aspect-[4/3] object-cover',
-                ]}
-                loading="lazy"
-                decoding="async"
+                class="w-full h-auto max-h-[420px] object-contain bg-white mx-auto block p-1"
+                loading="eager"
+                decoding="sync"
               />
               <figcaption class="photo-caption">{photo.caption}</figcaption>
             </figure>
@@ -272,7 +347,7 @@ const { project, prevProject, nextProject } = Astro.props;
     </section>
   )}
 
-  <!-- Prev / Next -->
+  <!-- Previous / Next -->
   <section class="bg-surface">
     <div class="container-dossier py-10 grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div>

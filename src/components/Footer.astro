@@ -15,7 +15,7 @@ const year = new Date().getFullYear();
 
     <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
       <a href={withBase('/#projects')} class="hover:text-ink transition-colors duration-150">Projects</a>
-      <a href={withBase('/#blueprints')} class="hover:text-ink transition-colors duration-150">Blueprints</a>
+      <a href={withBase('/#reports')} class="hover:text-ink transition-colors duration-150">Reports</a>
       {profile.linkedinUrl && (
         <a
           href={profile.linkedinUrl}
@@ -41,7 +41,7 @@ const year = new Date().getFullYear();
           rel="noopener noreferrer"
           class="hover:text-ink transition-colors duration-150"
         >
-          CV (PDF)
+          Resume (PDF)
         </a>
       )}
       <span class="tabular-nums">&copy; {year}</span>
