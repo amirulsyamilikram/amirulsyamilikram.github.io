@@ -93,9 +93,9 @@ export const profile: Profile = {
   repoUrl: 'https://github.com/amirulsyamilikram/amirulsyamilikram.github.io',
   cvPdfPath: '/cv/Amirul-Syamil-Ikram-CV.pdf',
   heroPhoto: {
-    src: '/images/hero/amirul-workshop.jpg',
-    alt: 'Amirul Syamil Ikram standing beside the LearnGen wind turbine prototype inside the UTeM workshop',
-    caption: 'With the assembled LearnGen V4 wind turbine prototype in the UTeM mechanical workshop.',
+    src: '/images/learngen/prototype-lab.jpg',
+    alt: 'Assembled LearnGen wind turbine prototype in the UTeM laboratory',
+    caption: 'The assembled LearnGen educational wind turbine prototype in the UTeM mechanical laboratory.',
     aspect: 'auto',
     fit: 'contain',
   },
