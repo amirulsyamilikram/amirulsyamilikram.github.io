@@ -152,12 +152,12 @@ export const profile: Profile = {
       period: '21 Jul to 26 Sep 2025',
       duration: '10 weeks',
       summary:
-        'Supported commercial signage design, CAD revisions, fabrication follow up, and electrical safety inspections for international retail and petrol brands.',
+        'Developed commercial signage assemblies and technical documentation, supported fabrication detailing, and observed electrical safety inspections.',
       bullets: [
-        'Prepared and revised 2D engineering drawings and 3D assembly models using SolidWorks, DraftSight, and AutoCAD to support manufacturing releases.',
-        'Detailed commercial signage structures including pylons, support frames, mounting brackets, and sheet metal enclosures.',
-        'Updated technical documentation and drawing revisions while coordinating with workshop fabrication and assembly teams.',
-        'Participated in visual quality inspections and electrical safety checks, including HiPot testing on illuminated LED signage.',
+        'Developed an 8-metre commercial signage totem in SolidWorks over five weeks, delivering 30+ technical drawings covering 40+ components and 10+ subassemblies.',
+        'Prepared 6+ general assembly drawings, along with exploded views, BOMs, weldment cut lists and sheet metal flat patterns with bend annotations, for engineering review.',
+        'Resolved dimensional mismatches and assembly interferences, adapted stock profiles for manufacturability, and revised signage drawings for engineer review.',
+        'Prepared material and LED quantity estimates to support costing and observed incoming quality inspections and external UL 48 electrical safety testing, including HiPot testing.',
       ],
       photos: [
         {
