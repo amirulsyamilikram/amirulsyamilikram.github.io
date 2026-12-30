@@ -283,7 +283,6 @@ export const profile: Profile = {
       items: [
         'SolidWorks',
         'Autodesk Inventor',
-        'CATIA',
         'AutoCAD and DraftSight',
         'Fusion 360',
         'ANSYS Workbench (FEA)',
